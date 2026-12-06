@@ -1,0 +1,1487 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>PixelPredictions — The Latest Sheet</title>
+<meta name="description" content="The latest PixelPredictions sheet: score predictions for the Premier League and Championship. Locked before kick-off, never changed after.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=Silkscreen:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme: light dark;
+  --page:#e8ecf5;
+  --frame:#0a1c3f;
+  --frame2:#10295c;
+  --paper:#ffffff;
+  --ink:#0d1d40;
+  --muted:#5b6a8c;
+  --line:#d5dcee;
+  --rowalt:#edf1f9;
+  --green:#1d9e4b;
+  --green-soft:#e3f4e9;
+  --red:#b03a3a;
+  --chip:#132c5e;
+  --on-navy:#ffffff;
+  --on-navy-dim:#aebadd;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --page:#060f24;
+    --paper:#ffffff;
+    --ink:#0d1d40;
+  }
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{
+  font-family:"Archivo",system-ui,sans-serif;
+  background:var(--page);
+  color:var(--ink);
+  line-height:1.45;
+}
+.wrap{max-width:880px;margin:0 auto;padding:0 14px 56px}
+
+/* ---------- header ---------- */
+.hero{
+  background:
+    repeating-conic-gradient(rgba(255,255,255,.045) 0% 25%, transparent 0% 50%) 0 0/28px 28px,
+    linear-gradient(180deg,var(--frame2),var(--frame));
+  color:var(--on-navy);
+  border-radius:0 0 18px 18px;
+  padding:30px 22px 26px;
+  text-align:center;
+  box-shadow:0 10px 30px rgba(6,15,36,.35);
+}
+.hero .avatar{width:74px;height:74px;border-radius:16px;box-shadow:0 4px 14px rgba(0,0,0,.4)}
+.wordmark{
+  font-family:"Silkscreen",monospace;font-weight:700;
+  font-size:clamp(27px,6.4vw,44px);letter-spacing:.5px;
+  margin-top:12px;line-height:1.05;color:#fff;
+}
+.wordmark .tick{color:#35c163}
+.tagline{color:var(--on-navy-dim);font-size:15.5px;max-width:520px;margin:10px auto 0}
+.tagline strong{color:#fff;font-weight:700}
+.linkchip{
+  display:inline-flex;align-items:center;gap:10px;flex-wrap:wrap;justify-content:center;
+  margin-top:18px;background:rgba(255,255,255,.08);
+  border:1px solid rgba(255,255,255,.22);border-radius:999px;padding:10px 20px;
+}
+.linkchip .addr{font-family:"Silkscreen",monospace;font-size:15px;color:#fff}
+.copybtn{
+  font-family:"Archivo",sans-serif;font-weight:700;font-size:13.5px;
+  background:var(--green);color:#fff;border:0;border-radius:999px;
+  padding:9px 16px;cursor:pointer;min-height:38px;
+}
+.copybtn:active{transform:translateY(1px)}
+.follow-handle{margin-top:18px;font-size:14px;font-weight:700;color:#fff;letter-spacing:.2px}
+.follow-handle span{color:var(--on-navy-dim);font-weight:600}
+.socials{display:flex;gap:10px;justify-content:center;margin-top:10px;flex-wrap:wrap}
+.socials a{
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;
+  border:1px solid rgba(255,255,255,.28);border-radius:10px;padding:10px 14px;
+  background:rgba(255,255,255,.05);
+}
+.socials a:hover{background:rgba(255,255,255,.14)}
+.socials svg{width:17px;height:17px;fill:currentColor;flex:none}
+.print-hint-bar{
+  margin-top:16px;background:var(--paper);border:1px dashed #9aa7c2;border-radius:12px;
+  padding:14px 16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;justify-content:space-between;
+}
+.print-hint-bar p{font-size:14px;color:var(--muted);flex:1;min-width:220px}
+.print-hint-bar p strong{color:var(--ink)}
+.print-hint-bar button{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:14px;cursor:pointer;
+  background:var(--frame);color:#fff;border:0;border-radius:10px;padding:11px 16px;min-height:44px;
+}
+
+/* ---------- record strip ---------- */
+.record{
+  display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:16px;
+}
+.startnote{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;margin-top:10px;
+}
+.startnote h2{font-size:15.5px;font-weight:800;color:var(--frame);margin-bottom:6px}
+.startnote p{font-size:14px;color:var(--muted)}
+.startnote p strong{color:var(--ink)}
+.stat{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:12px 8px 10px;text-align:center;
+}
+.stat .num{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(20px,5vw,28px);color:var(--frame)}
+.stat .lab{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.record-note{grid-column:1/-1;text-align:center;font-size:13px;color:var(--muted)}
+.record.in-section{margin-top:0}
+.record.season-record{grid-template-columns:repeat(4,1fr)}
+
+/* ---------- main view tabs ---------- */
+.main-tabs{
+  display:flex;gap:4px;margin-top:16px;background:#fff;
+  border:1px solid var(--line);border-radius:14px;padding:4px;box-shadow:0 4px 14px rgba(6,15,36,.08);
+}
+.main-tabs button{
+  flex:1;font-family:"Archivo",sans-serif;font-weight:800;font-size:15.5px;
+  color:var(--muted);background:transparent;border:0;border-radius:10px;
+  padding:11px 8px;cursor:pointer;min-height:48px;letter-spacing:.2px;line-height:1.25;
+}
+.main-tabs button .t-sub{display:block;font-size:11.5px;font-weight:600;letter-spacing:.3px;margin-top:1px;color:var(--muted)}
+.main-tabs button[aria-pressed="true"]{background:var(--frame);color:#fff}
+.main-tabs button[aria-pressed="true"] .t-sub{color:var(--on-navy-dim)}
+
+/* ---------- league tabs ---------- */
+.tabs{
+  display:flex;gap:4px;margin-top:16px;background:var(--frame);
+  border-radius:14px;padding:4px;box-shadow:0 6px 20px rgba(6,15,36,.18);
+}
+.tabs button{
+  flex:1;font-family:"Archivo",sans-serif;font-weight:800;font-size:15.5px;
+  color:var(--on-navy-dim);background:transparent;border:0;border-radius:10px;
+  padding:10px 8px;cursor:pointer;min-height:48px;letter-spacing:.2px;line-height:1.25;
+}
+.tabs button .t-sub{display:block;font-size:11.5px;font-weight:600;letter-spacing:.3px;margin-top:1px}
+.tabs button[aria-pressed="true"]{background:#fff;color:var(--frame)}
+.tabs button[aria-pressed="true"] .t-sub{color:var(--muted)}
+
+/* ---------- sections ---------- */
+section{margin-top:30px}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-bottom:12px;padding:0 2px}
+.sec-head h2{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(19px,4.6vw,25px);color:var(--frame)}
+@media (prefers-color-scheme: dark){.sec-head h2{color:#dbe4fa}}
+.sec-head .sub{font-size:14px;color:var(--muted);font-weight:600}
+.pill{
+  font-size:12px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  background:var(--green-soft);color:#12703a;border-radius:999px;padding:4px 10px;
+}
+.pill.soon{background:#fdf0dc;color:#8a5a10}
+
+/* ---------- the sheet ---------- */
+.sheet{
+  background:var(--paper);border-radius:14px;overflow:hidden;
+  border:1px solid var(--line);box-shadow:0 8px 26px rgba(6,15,36,.16);
+}
+.sheet-head{background:var(--paper);text-align:center;padding:20px 14px 6px}
+.sheet-head .brandline{display:flex;align-items:center;justify-content:center;gap:9px}
+.sheet-head .brandline img{width:34px;height:34px;border-radius:8px}
+.sheet-head .brand{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(21px,5.4vw,30px);color:#17357e}
+.sheet-head .brand .tick{color:var(--green)}
+.sheet-head .league{font-weight:800;letter-spacing:1.6px;font-size:clamp(15px,4vw,20px);color:var(--frame);margin-top:8px}
+.sheet-bar{
+  background:var(--frame);color:#fff;text-align:center;font-weight:700;
+  letter-spacing:1.2px;font-size:clamp(12px,3.2vw,14.5px);padding:9px 10px;margin-top:14px;
+}
+ul.rows{list-style:none}
+.srow{
+  display:grid;align-items:center;gap:8px;
+  grid-template-columns:1fr 40px 118px 40px 1fr 92px;
+  padding:9px 14px;
+}
+.srow.alt{background:var(--rowalt)}
+.team{display:flex;flex-direction:column;line-height:1.2;min-width:0}
+.team.home{text-align:right;align-items:flex-end}
+.team.away{text-align:left;align-items:flex-start}
+.team .pes{font-weight:800;font-size:15.5px;color:var(--ink)}
+.team .real{font-size:12px;color:var(--muted)}
+.badge{width:40px;height:49px;object-fit:contain}
+.pick{text-align:center}
+.circs{display:flex;gap:5px;justify-content:center}
+.circ{
+  width:27px;height:27px;border-radius:50%;border:1.6px solid #9aa7c2;
+  display:inline-flex;align-items:center;justify-content:center;
+  font-size:12.5px;font-weight:700;color:#8492b0;background:#fff;flex:none;
+}
+.circ.on{border-color:var(--green);color:var(--green);background:var(--green-soft)}
+.circ svg{width:17px;height:17px}
+.ko{display:block;font-size:10.5px;color:var(--muted);font-weight:600;letter-spacing:.4px;margin-top:4px}
+.score{display:flex;align-items:center;gap:4px;justify-content:flex-end}
+.score .box{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:21px;color:var(--frame);
+  border:1.8px solid #8492b0;border-radius:5px;width:34px;height:38px;
+  display:inline-flex;align-items:center;justify-content:center;background:#fff;
+}
+.score .dash{color:var(--muted);font-weight:700}
+
+/* ---------- live sheet: status / result column ---------- */
+.srow.live{grid-template-columns:1fr 40px 118px 40px 1fr 92px 176px}
+.lstatus{display:flex;flex-direction:column;align-items:flex-end;gap:5px;text-align:right;min-width:0}
+.lstatus .lactual{font-family:"Silkscreen",monospace;font-weight:700;font-size:20px;color:var(--frame);line-height:1.1}
+@media (max-width:640px){
+  .srow.live{grid-template-columns:1fr 30px 96px 30px 1fr 74px}
+  .lstatus{grid-column:1/-1;flex-direction:row;align-items:center;justify-content:center;text-align:center;margin-top:2px}
+}
+
+/* ---------- matchday summary strip ---------- */
+.md-strip{
+  background:var(--frame);color:#fff;border-radius:14px;
+  padding:14px 18px;text-align:center;font-size:15px;font-weight:600;line-height:1.5;
+  box-shadow:0 6px 20px rgba(6,15,36,.18);
+}
+.md-strip .md-dot{display:inline-block;width:9px;height:9px;border-radius:50%;background:#35c163;margin-right:8px}
+.md-strip strong{font-weight:800}
+.sheet-foot{
+  text-align:center;font-weight:800;letter-spacing:1.6px;font-size:13px;color:var(--frame);
+  padding:13px 10px 16px;
+}
+
+/* ---------- next sheet / results ---------- */
+.card{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(6,15,36,.10)}
+.nrow{
+  display:grid;align-items:center;gap:8px;
+  grid-template-columns:1fr 36px 16px 36px 1fr 128px;
+  padding:9px 14px;
+}
+.nrow.alt{background:var(--rowalt)}
+.nrow .badge{width:36px;height:44px}
+.vs{text-align:center;color:var(--muted);font-weight:700;font-size:13px}
+.nko{font-size:12.5px;font-weight:700;color:var(--frame);letter-spacing:.3px;text-align:right}
+.feat{
+  display:inline-block;margin-left:6px;background:#fdf0dc;color:#8a5a10;
+  font-size:10.5px;font-weight:800;letter-spacing:.4px;text-transform:uppercase;
+  border-radius:999px;padding:2.5px 8px;vertical-align:1px;
+}
+.card-note{padding:12px 16px 14px;font-size:14px;color:var(--muted);border-top:1px solid var(--line)}
+.card-note strong{color:var(--ink)}
+
+.poll{margin-top:10px;padding:18px}
+.poll h3{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(16px,4vw,19px);color:var(--frame);letter-spacing:.5px}
+.poll .q{font-size:17px;font-weight:800;color:var(--ink);margin-top:7px}
+.poll p{font-size:14px;color:var(--muted);margin-top:6px}
+.poll p strong{color:var(--ink)}
+.poll-links{display:flex;gap:10px;flex-wrap:wrap;margin-top:13px}
+.poll-links a{
+  color:var(--frame);font-weight:700;text-decoration:none;font-size:14.5px;
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);
+}
+.poll-links a:hover{background:var(--rowalt)}
+.poll-links a svg{width:17px;height:17px;fill:currentColor;flex:none}
+
+/* ---------- matchday panel ---------- */
+.md-updated{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:13px;letter-spacing:.5px;
+  background:var(--frame);color:#fff;border-radius:999px;padding:5px 12px;white-space:nowrap;
+}
+.md-bar{
+  background:var(--frame);color:#fff;text-align:center;
+  font-family:"Silkscreen",monospace;font-weight:700;letter-spacing:1px;
+  font-size:clamp(12px,3.2vw,14.5px);padding:9px 10px;
+}
+.mrow{
+  display:grid;align-items:center;gap:8px;
+  grid-template-columns:1fr 36px 16px 36px 1fr 172px;
+  padding:9px 14px;
+}
+.mrow.alt{background:var(--rowalt)}
+.mrow .badge{width:36px;height:44px}
+.mdcell{text-align:right}
+.mstatus{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:13px;
+  color:var(--frame);letter-spacing:.3px;white-space:nowrap;
+}
+.mstatus.inplay{color:#12703a;background:var(--green-soft);border-radius:999px;padding:3px 9px}
+.mstatus.ft{color:#47587a;background:#e6eaf2;border-radius:999px;padding:3px 9px}
+@media (max-width:640px){
+  .mrow{grid-template-columns:1fr 28px 12px 28px 1fr;gap:5px;padding:8px}
+  .mrow .badge{width:28px;height:34px}
+  .mdcell{grid-column:1/-1;text-align:center;margin-top:2px}
+  .mstatus{white-space:normal}
+}
+
+/* ---------- lock-in retro clocks ---------- */
+.lockclocks{
+  margin-top:16px;border-radius:14px;padding:18px;color:var(--on-navy);
+  background:
+    repeating-conic-gradient(rgba(255,255,255,.045) 0% 25%, transparent 0% 50%) 0 0/28px 28px,
+    linear-gradient(180deg,var(--frame2),var(--frame));
+  box-shadow:0 8px 26px rgba(6,15,36,.22);
+}
+.lockclocks .lock-title{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(17px,4.4vw,22px);
+  color:#fff;text-align:center;line-height:1.15;
+}
+.lockclocks .lock-title .tick{color:#35c163}
+.lockclocks .lock-sub{text-align:center;color:var(--on-navy-dim);font-size:13.5px;font-weight:600;margin-top:5px}
+.lock-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.lockclock{
+  background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.20);
+  border-radius:8px;padding:14px 14px 12px;
+}
+.lock-top{display:flex;align-items:baseline;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.lock-league{font-weight:800;font-size:15px;color:#fff;letter-spacing:.3px}
+.lock-gw{font-size:11.5px;font-weight:800;letter-spacing:.6px;text-transform:uppercase;color:var(--on-navy-dim)}
+.lcd{
+  display:flex;align-items:flex-start;justify-content:center;gap:2px;
+  background:#020b06;border:2px solid #000;border-radius:6px;
+  box-shadow:inset 0 0 0 2px rgba(75,224,122,.14), inset 0 4px 14px rgba(0,0,0,.85);
+  padding:10px 6px 8px;margin-top:10px;position:relative;overflow:hidden;
+}
+.lcd::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:repeating-linear-gradient(180deg, rgba(255,255,255,.045) 0 2px, transparent 2px 4px);
+}
+.lcd .unit{display:flex;flex-direction:column;align-items:center;min-width:52px}
+.lcd .digits{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(25px,6.6vw,36px);
+  color:#4be07a;line-height:1;text-shadow:0 0 9px rgba(75,224,122,.45);
+  font-variant-numeric:tabular-nums;
+}
+.lcd .ulab{font-size:9.5px;font-weight:800;letter-spacing:1.6px;color:#2f9e57;margin-top:5px;text-transform:uppercase}
+.lcd .colon{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(22px,6vw,32px);
+  color:#4be07a;line-height:1;padding-top:1px;animation:blink 1s steps(1) infinite;
+}
+@keyframes blink{0%,55%{opacity:1}56%,100%{opacity:.15}}
+.lock-when{text-align:center;font-size:12.5px;font-weight:700;color:var(--on-navy-dim);margin-top:10px;letter-spacing:.3px}
+.lock-state{
+  text-align:center;font-family:"Silkscreen",monospace;font-weight:700;font-size:12.5px;
+  color:#4be07a;margin-top:5px;letter-spacing:.5px;min-height:16px;
+}
+.lockclock.locked .lcd .digits,.lockclock.locked .lcd .colon{color:#8b98b8;text-shadow:none;animation:none}
+.lockclock.locked .lock-state{color:#fff}
+@media (max-width:640px){
+  .lock-grid{grid-template-columns:1fr}
+  .lcd .unit{min-width:46px}
+}
+@media (prefers-reduced-motion: reduce){
+  .lcd .colon{animation:none}
+}
+
+.rrow{
+  display:grid;align-items:center;gap:8px;
+  grid-template-columns:1fr 36px 92px 36px 1fr 176px;
+  padding:9px 14px;
+}
+.rrow.alt{background:var(--rowalt)}
+.rrow .badge{width:36px;height:44px}
+.rscore{text-align:center;line-height:1.15}
+.rscore .actual{font-family:"Silkscreen",monospace;font-weight:700;font-size:19px;color:var(--frame);display:block}
+.rscore .pred{font-size:11.5px;color:var(--muted);font-weight:600}
+.rverd{text-align:right}
+.verdict{font-size:12px;font-weight:800;border-radius:999px;padding:4px 9px;display:inline-block;white-space:nowrap}
+.verdict.hit{background:var(--green-soft);color:#12703a}
+.verdict.exact{background:var(--green);color:#fff}
+.verdict.miss{background:#e6eaf2;color:#47587a}
+.verdict.pending{background:#fdf0dc;color:#8a5a10}
+
+/* ---------- archive ---------- */
+.arch-entry{background:var(--paper);border:1px solid var(--line);border-radius:14px;overflow:hidden;box-shadow:0 6px 20px rgba(6,15,36,.10)}
+.arch-bar{
+  background:var(--frame);color:#fff;cursor:pointer;list-style:none;
+  font-family:"Silkscreen",monospace;font-weight:700;letter-spacing:1px;
+  font-size:clamp(13px,3.4vw,15.5px);
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  padding:13px 16px;min-height:48px;
+}
+.arch-bar::-webkit-details-marker{display:none}
+.arch-caret{
+  width:10px;height:10px;flex:none;
+  border-right:2.5px solid #fff;border-bottom:2.5px solid #fff;
+  transform:rotate(-45deg);transition:transform .18s ease;
+}
+.arch-entry[open ] .arch-caret{transform:rotate(45deg)}
+@media (prefers-reduced-motion: reduce){.arch-caret{transition:none}}
+.arch-meta{padding:12px 16px 2px;font-size:13.5px;color:var(--muted);font-weight:600}
+.arch-empty{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:16px 18px;font-size:14.5px;color:var(--muted);
+}
+
+/* ---------- how it works ---------- */
+.how{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+.how .item{background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.how h3{font-size:15.5px;font-weight:800;color:var(--frame);margin-bottom:6px}
+.how p{font-size:14px;color:var(--muted)}
+.how p strong{color:var(--ink)}
+
+/* ---------- play along / print at home ---------- */
+.playalong-intro{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:18px;box-shadow:0 6px 20px rgba(6,15,36,.08)}
+.playalong-intro p{font-size:14.5px;color:var(--muted);margin-top:6px}
+.playalong-intro p strong{color:var(--ink)}
+.print-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
+.printbtn{
+  font-family:"Archivo",sans-serif;font-weight:800;font-size:14.5px;cursor:pointer;
+  border-radius:10px;padding:12px 16px;min-height:48px;border:2px solid var(--frame);
+}
+.printbtn.primary{background:var(--frame);color:#fff}
+.printbtn.secondary{background:#fff;color:var(--frame)}
+.printbtn:active{transform:translateY(1px)}
+.print-hint{font-size:13px;color:var(--muted);margin-top:10px;min-height:18px}
+.print-hint strong{color:var(--frame)}
+.blank-sheet{
+  background:#fff;border:1.5px solid #0d1d40;border-radius:6px;margin-top:16px;overflow:hidden;
+  box-shadow:0 8px 24px rgba(6,15,36,.14);color:#0d1d40;
+}
+.blank-sheet-head{padding:16px 16px 0;text-align:center}
+.blank-sheet-head .b-brand{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(19px,5vw,26px);color:#17357e}
+.blank-sheet-head .b-brand .tick{color:var(--green)}
+.blank-sheet-head .b-league{font-weight:800;letter-spacing:1.4px;font-size:14px;margin-top:4px}
+.blank-sheet-head .b-meta{font-size:12.5px;color:#5b6a8c;font-weight:700;letter-spacing:.4px;margin-top:2px}
+.name-line{display:flex;gap:18px;flex-wrap:wrap;justify-content:space-between;padding:12px 16px 4px;font-size:13.5px;font-weight:700}
+.name-line .fill{flex:1;min-width:160px;border-bottom:1.5px solid #9aa7c2;padding-bottom:2px;color:#8492b0;font-weight:600}
+.b-bar{background:var(--frame);color:#fff;text-align:center;font-weight:700;letter-spacing:1px;font-size:12px;padding:7px 8px;margin-top:10px}
+.brow{display:grid;grid-template-columns:1fr 34px 92px 34px 1fr 78px;gap:7px;align-items:center;padding:8px 12px;border-bottom:1px dashed #d5dcee}
+.brow:last-of-type{border-bottom:0}
+.brow .badge{width:34px;height:42px}
+.brow .team .pes{font-size:13.5px}
+.brow .team .real{font-size:11px}
+.empty-circs{display:flex;gap:4px;justify-content:center}
+.empty-circ{width:25px;height:25px;border-radius:50%;border:1.6px solid #0d1d40;display:inline-flex;align-items:center;justify-content:center;font-size:11px;font-weight:800;background:#fff;flex:none}
+.empty-score{display:flex;gap:4px;align-items:center;justify-content:flex-end}
+.empty-score .ebox{width:30px;height:34px;border:1.8px solid #0d1d40;border-radius:4px;background:#fff}
+.empty-score .dash{font-weight:800;color:#5b6a8c}
+.blank-foot{display:flex;gap:12px;flex-wrap:wrap;justify-content:space-between;align-items:center;padding:12px 16px 14px;border-top:2px solid #0d1d40;font-size:12.5px;font-weight:700}
+.blank-foot .totalbox{border:1.8px solid #0d1d40;border-radius:6px;padding:7px 12px;font-family:"Silkscreen",monospace;font-size:14px}
+.scoring-key{font-size:12px;color:#5b6a8c;font-weight:600}
+.mates-table{margin-top:16px;background:var(--paper);border:1px solid var(--line);border-radius:12px;padding:16px}
+.mates-table h3{font-size:15.5px;font-weight:800;color:var(--frame)}
+.mates-table p{font-size:13.5px;color:var(--muted);margin-top:4px}
+.mates-lines{margin-top:10px}
+.mates-lines .mline{display:grid;grid-template-columns:28px 1fr 84px 84px;gap:10px;padding:9px 2px;border-bottom:1.5px solid #d5dcee;font-size:13px;font-weight:700;color:#8492b0}
+.mates-lines .mline.head{color:var(--frame);font-size:11.5px;letter-spacing:.6px;text-transform:uppercase;border-bottom:2px solid var(--frame)}
+
+footer{
+  margin-top:36px;text-align:center;color:var(--muted);font-size:13.5px;padding:0 8px;
+}
+footer .flinks{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin-bottom:10px}
+footer a{
+  color:var(--frame);font-weight:700;text-decoration:none;
+  display:inline-flex;align-items:center;gap:8px;min-height:44px;
+  border:1px solid var(--line);border-radius:10px;padding:10px 14px;background:var(--paper);
+}
+footer a svg{width:17px;height:17px;fill:currentColor;flex:none}
+footer .follow-handle{color:var(--frame);margin-top:0;margin-bottom:10px}
+footer .follow-handle span{color:var(--muted)}
+footer .fineprint{font-size:11.5px;margin-top:10px}
+@media (prefers-color-scheme: dark){
+  footer a{color:var(--frame)}
+  footer .follow-handle{color:#fff}
+  footer .follow-handle span{color:var(--on-navy-dim)}
+}
+
+/* ---------- small screens ---------- */
+@media (max-width:640px){
+  .record{grid-template-columns:repeat(2,1fr)}
+  .record.season-record{grid-template-columns:repeat(2,1fr)}
+  .how{grid-template-columns:1fr}
+  .brow{grid-template-columns:1fr 26px 78px 26px 1fr 62px;gap:4px;padding:7px 6px}
+  .brow .badge{width:26px;height:32px}
+  .brow .team .pes{font-size:11px}
+  .brow .team .real{font-size:9.5px}
+  .empty-circ{width:21px;height:21px;font-size:10px}
+  .empty-score .ebox{width:24px;height:28px}
+  .mates-lines .mline{grid-template-columns:20px 1fr 70px 52px;gap:6px}
+  .mates-lines .mline.head{font-size:10px;letter-spacing:0}
+  .srow{grid-template-columns:1fr 30px 96px 30px 1fr 74px;gap:5px;padding:8px 8px}
+  .srow .badge{width:30px;height:37px}
+  .team .pes{font-size:12.5px}
+  .team .real{font-size:10.5px}
+  .circ{width:23px;height:23px;font-size:11px}
+  .circ svg{width:14px;height:14px}
+  .ko{font-size:9px}
+  .score .box{width:27px;height:31px;font-size:17px}
+  .nrow{grid-template-columns:1fr 28px 12px 28px 1fr;gap:5px;padding:8px}
+  .nrow .badge{width:28px;height:34px}
+  .nko{grid-column:1/-1;text-align:center;margin-top:2px}
+  .rrow{grid-template-columns:1fr 28px 74px 28px 1fr;gap:5px;padding:8px}
+  .rrow .badge{width:28px;height:34px}
+  .rverd{grid-column:1/-1;text-align:center}
+  .rscore .actual{font-size:16px}
+}
+@media print{
+  body[data-print="prem"] .blank-sheet[data-blank="champ"]{display:none!important}
+  body[data-print="champ"] .blank-sheet[data-blank="prem"]{display:none!important}
+  body{background:#fff}
+  .hero,.main-tabs,.tabs,.record,.startnote,section.scorecard,section.next,section.lastweek,section.results,section.howit,section.latest,footer,.playalong-intro,.print-actions,.print-hint{display:none!important}
+  #view-sheet{display:none!important}
+  #view-play{display:block!important}
+  #view-play[hidden]{display:block!important}
+  .mates-table{box-shadow:none;border:1px solid #999;page-break-before:always}
+  .wrap{max-width:none;padding:0}
+  section{margin-top:0}
+  section.playalong{display:block!important}
+  .blank-sheet{box-shadow:none;border:1.5px solid #000;border-radius:0;page-break-after:always;margin-top:0}
+  .blank-sheet:last-of-type{page-break-after:auto}
+  @page{margin:12mm}
+}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="hero">
+    <img class="avatar" src="assets/logo-avatar.webp" alt="PixelPredictions pixel football logo">
+    <div class="wordmark"><span class="tick">&#10003;</span> PIXELPREDICTIONS</div>
+    <p class="tagline">Score predictions for the <strong>Premier League</strong> and the <strong>Championship</strong>. The latest sheet and the season record, kept public.</p>
+    <div class="linkchip">
+      <span class="addr">tinyurl.com/pixelpredictions</span>
+    </div>
+    <p class="follow-handle"><span>Follow along</span> @PixelPredictionsFC</p>
+    <nav class="socials" aria-label="Follow PixelPredictionsFC">
+      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
+      <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
+      <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
+      <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
+    </nav>
+  </header>
+
+  <div class="main-tabs" role="group" aria-label="Choose a view">
+    <button type="button" data-view-tab="sheet" aria-pressed="true">Latest Sheet<span class="t-sub">Predictions &amp; season record</span></button>
+    <button type="button" data-view-tab="play" aria-pressed="false">Play at Home<span class="t-sub">Print your own blank sheet</span></button>
+  </div>
+
+  <div id="view-sheet">
+  <section class="lockclocks" aria-label="Countdown to each sheet locking in" style="margin-top:16px">
+    <h2 class="lock-title"><span class="tick">&#10003;</span> PREDICTIONS LOCK IN</h2>
+    <p class="lock-sub">Every sheet is published in advance and locks at its first kick-off &mdash; after that, nothing on it can change.</p>
+    <div class="lock-grid">
+      <div class="lockclock" data-lock-target="2026-12-12T15:00:00Z">
+        <div class="lock-top"><span class="lock-league">Premier League</span><span class="lock-gw">Matchweek 15</span></div>
+        <div class="lcd" role="timer" aria-label="Premier League Matchweek 15 locks in at first kick-off, Saturday 12 December at 15:00">
+          <span class="unit"><span class="digits" data-u="d">--</span><span class="ulab">Days</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="h">--</span><span class="ulab">Hrs</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="m">--</span><span class="ulab">Min</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="s">--</span><span class="ulab">Sec</span></span>
+        </div>
+        <p class="lock-when">Locks Sat 12 Dec &middot; 15:00 &middot; Fulham v Brentford first up</p>
+        <p class="lock-state" data-state>Counting down to lock-in</p>
+      </div>
+      <div class="lockclock" data-lock-target="2026-12-08T19:45:00Z">
+        <div class="lock-top"><span class="lock-league">Championship</span><span class="lock-gw">Matchday 20</span></div>
+        <div class="lcd" role="timer" aria-label="Championship Matchday 20 locks in at first kick-off, Tuesday 8 December at 19:45">
+          <span class="unit"><span class="digits" data-u="d">--</span><span class="ulab">Days</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="h">--</span><span class="ulab">Hrs</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="m">--</span><span class="ulab">Min</span></span>
+          <span class="colon" aria-hidden="true">:</span>
+          <span class="unit"><span class="digits" data-u="s">--</span><span class="ulab">Sec</span></span>
+        </div>
+        <p class="lock-when">Locks Tue 8 Dec &middot; 19:45 &middot; Blackburn v Norwich first up</p>
+        <p class="lock-state" data-state>Counting down to lock-in</p>
+      </div>
+    </div>
+  </section>
+
+  <div class="record season-record" aria-label="Channel record, starting at Premier League Matchweek 14 and Championship Matchday 19">
+    <div class="stat"><div class="num">22</div><div class="lab">Results in</div></div>
+    <div class="stat"><div class="num">12 / 22</div><div class="lab">Outcomes called</div></div>
+    <div class="stat"><div class="num">7</div><div class="lab">Exact scores</div></div>
+    <div class="stat"><div class="num">26 pts</div><div class="lab">Total points</div></div>
+    <div class="stat"><div class="num">1.18</div><div class="lab">Points per game</div></div>
+    <div class="stat"><div class="num">55%</div><div class="lab">Outcomes called rate</div></div>
+    <div class="stat"><div class="num">32%</div><div class="lab">Exact score rate</div></div>
+    <div class="stat"><div class="num">0</div><div class="lab">Still to play</div></div>
+    <p class="record-note"><strong>Channel record</strong> &mdash; starts at Premier League Matchweek 14 and Championship Matchday 19: 26 points from 22 graded games, with every result now in.</p>
+  </div>
+
+  <section class="matchday" aria-labelledby="matchday-h">
+    <div class="sec-head">
+      <h2 id="matchday-h">MATCHDAY</h2>
+      <span class="md-updated">Updated 18:23</span>
+    </div>
+    <p class="md-strip"><span class="md-dot" aria-hidden="true"></span><strong>No fixtures in play</strong> right now &middot; Next kick-off: <strong>Tue 8 Dec &middot; 19:45</strong> &mdash; Championship Matchday 20</p>
+  </section>
+
+  <div class="print-hint-bar">
+    <p><strong>Want to print a sheet?</strong> Printing from this page prints the blank play-along sheets, not the published sheet above. Head to Play at Home to pick your sheet and print it.</p>
+    <button type="button" data-goto-play>Go to Play at Home</button>
+  </div>
+
+  <div class="tabs" role="group" aria-label="Choose a league">
+    <button type="button" data-league-tab="prem" aria-pressed="true">Premier League<span class="t-sub">This gameweek &middot; Matchweek 14</span></button>
+    <button type="button" data-league-tab="champ" aria-pressed="false">Championship<span class="t-sub">This gameweek &middot; Matchday 20</span></button>
+  </div>
+
+  <section class="scorecard" data-league="champ" hidden aria-labelledby="score-champ-h">
+    <div class="sec-head">
+      <h2 id="score-champ-h">Our Score Sheet</h2>
+      <span class="sub">Championship &middot; last week &middot; Matchday 19 &middot; opening sheet</span>
+    </div>
+    <div class="record in-section" aria-label="Championship record, Matchday 19">
+      <div class="stat"><div class="num">12</div><div class="lab">Results in</div></div>
+      <div class="stat"><div class="num">8 / 12</div><div class="lab">Outcomes called</div></div>
+      <div class="stat"><div class="num">5</div><div class="lab">Exact scores</div></div>
+      <div class="stat"><div class="num">18 pts</div><div class="lab">Points so far</div></div>
+      <div class="stat"><div class="num">1.50</div><div class="lab">Points per game</div></div>
+      <div class="stat"><div class="num">67%</div><div class="lab">Outcomes called rate</div></div>
+      <p class="record-note">Championship record, Matchday 19: 18 points from 12 graded games, five of them exact scores. This is the channel&rsquo;s opening Championship sheet.</p>
+    </div>
+  </section>
+
+  <section class="latest" data-league="champ" hidden aria-labelledby="latest-h">
+    <div class="sec-head">
+      <h2 id="latest-h">Your Call</h2>
+      <span class="pill">Picks lock Tue 8 Dec, 19:45</span>
+      <span class="sub">Championship &middot; Matchday 20</span>
+    </div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="brandline"><img src="assets/logo-avatar.webp" alt=""><span class="brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</span></div>
+        <div class="league">CHAMPIONSHIP PREDICTIONS</div>
+      </div>
+      <div class="sheet-bar">MATCHDAY 20 &middot; TUE 8 DEC &ndash; WED 9 DEC 2026</div>
+      <ul class="rows">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Blackburn Rovers" data-live-away="Norwich City" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">Lancashire</span><span class="real">(Blackburn Rovers)</span></div>
+  <img class="badge" src="assets/emblems/lancashire.webp" alt="Lancashire badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/norfolk-city.webp" alt="Norfolk City badge" loading="lazy">
+  <div class="team away"><span class="pes">Norfolk City</span><span class="real">(Norwich City)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="Millwall" data-live-away="Sheffield United" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">GL Blue White</span><span class="real">(Millwall)</span></div>
+  <img class="badge" src="assets/emblems/gl-blue-white.webp" alt="GL Blue White badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/south-yorkshire.webp" alt="South Yorkshire badge" loading="lazy">
+  <div class="team away"><span class="pes">South Yorkshire</span><span class="real">(Sheffield United)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Queens Park Rangers" data-live-away="Wolverhampton Wanderers" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">North West London</span><span class="real">(Queens Park Rangers)</span></div>
+  <img class="badge" src="assets/emblems/north-west-london.webp" alt="North West London badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/wm-gold.webp" alt="WM Gold badge" loading="lazy">
+  <div class="team away"><span class="pes">WM Gold</span><span class="real">(Wolverhampton Wanderers)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="Swansea City" data-live-away="Bolton Wanderers" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">West Glamorgan City</span><span class="real">(Swansea City)</span></div>
+  <img class="badge" src="assets/emblems/west-glamorgan-city.webp" alt="West Glamorgan City badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/middlebrook.webp" alt="Middlebrook badge" loading="lazy">
+  <div class="team away"><span class="pes">Middlebrook</span><span class="real">(Bolton Wanderers)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live alt" data-live-league="eng.2" data-live-home="West Bromwich Albion" data-live-away="Cardiff City" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">West Midlands Stripes</span><span class="real">(West Bromwich Albion)</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-stripes.webp" alt="West Midlands Stripes badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/south-wales.webp" alt="South Wales badge" loading="lazy">
+  <div class="team away"><span class="pes">South Wales</span><span class="real">(Cardiff City)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="Wrexham" data-live-away="Charlton Athletic" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">North Wales</span><span class="real">(Wrexham)</span></div>
+  <img class="badge" src="assets/emblems/north-wales.webp" alt="North Wales badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/south-east-london-reds.webp" alt="South East London Reds badge" loading="lazy">
+  <div class="team away"><span class="pes">South East London Reds</span><span class="real">(Charlton Athletic)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
+
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Birmingham City" data-live-away="Watford" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">West Midlands City</span><span class="real">(Birmingham City)</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-city.webp" alt="West Midlands City badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/hertfordshire.webp" alt="Hertfordshire badge" loading="lazy">
+  <div class="team away"><span class="pes">Hertfordshire</span><span class="real">(Watford)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 20:00</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="West Ham United" data-live-away="Middlesbrough" data-live-date="2026-12-08">
+  <div class="team home"><span class="pes">East London</span><span class="real">(West Ham United)</span></div>
+  <img class="badge" src="assets/emblems/east-london.webp" alt="East London badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/teesside.webp" alt="Teesside badge" loading="lazy">
+  <div class="team away"><span class="pes">Teesside</span><span class="real">(Middlesbrough)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">TUE 8 DEC · 20:00</span></div>
+
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Preston North End" data-live-away="Portsmouth" data-live-date="2026-12-09">
+  <div class="team home"><span class="pes">LN White</span><span class="real">(Preston North End)</span></div>
+  <img class="badge" src="assets/emblems/ln-white.webp" alt="LN White badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/pompy.webp" alt="Pompy badge" loading="lazy">
+  <div class="team away"><span class="pes">Pompy</span><span class="real">(Portsmouth)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="Derby County" data-live-away="Bristol City" data-live-date="2026-12-09">
+  <div class="team home"><span class="pes">Derbyshire</span><span class="real">(Derby County)</span></div>
+  <img class="badge" src="assets/emblems/derbyshire.webp" alt="Derbyshire badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/sw-red.webp" alt="SW Red badge" loading="lazy">
+  <div class="team away"><span class="pes">SW Red</span><span class="real">(Bristol City)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
+
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Lincoln City" data-live-away="Stoke City" data-live-date="2026-12-09">
+  <div class="team home"><span class="pes">Lincolnshire</span><span class="real">(Lincoln City)</span></div>
+  <img class="badge" src="assets/emblems/lincolnshire.webp" alt="Lincolnshire badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/st-red.webp" alt="ST Red badge" loading="lazy">
+  <div class="team away"><span class="pes">ST Red</span><span class="real">(Stoke City)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
+
+<li class="srow live" data-live-league="eng.2" data-live-home="Southampton" data-live-away="Burnley" data-live-date="2026-12-09">
+  <div class="team home"><span class="pes">Hampshire Red</span><span class="real">(Southampton)</span></div>
+  <img class="badge" src="assets/emblems/hampshire-red.webp" alt="Hampshire Red badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/lancashire-claret.webp" alt="Lancashire Claret badge" loading="lazy">
+  <div class="team away"><span class="pes">Lancashire Claret</span><span class="real">(Burnley)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">WED 9 DEC · 20:00</span></div>
+
+      </ul>
+    </div>
+    <p class="card-note" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">Our picks are <strong>not in yet</strong> &mdash; they lock at the first kick-off, <strong>Tuesday 8 Dec at 19:45</strong>. Until then this sheet is yours to fill in: circle H, D or A for every game and write your scores in the boxes.</p>
+    <div class="card poll">
+      <h3>THIS WEEK&rsquo;S POLL</h3>
+      <p class="q">Who takes the points on Tuesday night?</p>
+      <p>Have your say before lock-in. Vote on our socials ahead of the first kick-off and see how the crowd calls Matchday 20.</p>
+      <div class="poll-links">
+      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
+            <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
+            <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
+            <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="archive" data-league="champ" hidden aria-labelledby="arch-champ-h">
+    <div class="sec-head">
+      <h2 id="arch-champ-h">Archive</h2>
+      <span class="sub">Completed gameweeks &middot; newest first</span>
+    </div>
+    <details class="arch-entry" open>
+      <summary class="arch-bar"><span>MATCHDAY 19 &middot; 18 PTS</span><span class="arch-caret" aria-hidden="true"></span></summary>
+      <p class="arch-meta">Championship &middot; Matchday 19 &middot; Fri 4 Dec &ndash; Sun 6 Dec 2026 &middot; all results in &middot; opening sheet</p>
+      <ul class="rows">
+<li class="rrow alt">
+  <div class="team home"><span class="pes">South Yorkshire</span><span class="real">(Sheffield United)</span></div>
+  <img class="badge" src="assets/emblems/south-yorkshire.webp" alt="South Yorkshire badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;1</span><span class="pred">We said 0&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/east-london.webp" alt="East London badge" loading="lazy">
+  <div class="team away"><span class="pes">East London</span><span class="real">(West Ham United)</span></div>
+  <div class="rverd"><span class="verdict miss">No points</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">Middlebrook</span><span class="real">(Bolton Wanderers)</span></div>
+  <img class="badge" src="assets/emblems/middlebrook.webp" alt="Middlebrook badge" loading="lazy">
+  <div class="rscore"><span class="actual">3&ndash;1</span><span class="pred">We said 1&ndash;0</span></div>
+  <img class="badge" src="assets/emblems/lancashire.webp" alt="Lancashire badge" loading="lazy">
+  <div class="team away"><span class="pes">Lancashire</span><span class="real">(Blackburn Rovers)</span></div>
+  <div class="rverd"><span class="verdict hit">Outcome called &middot; 1 pt</span></div>
+</li>
+<li class="rrow alt">
+  <div class="team home"><span class="pes">SW Red</span><span class="real">(Bristol City)</span></div>
+  <img class="badge" src="assets/emblems/sw-red.webp" alt="SW Red badge" loading="lazy">
+  <div class="rscore"><span class="actual">2&ndash;4</span><span class="pred">We said 1&ndash;3</span></div>
+  <img class="badge" src="assets/emblems/west-glamorgan-city.webp" alt="West Glamorgan City badge" loading="lazy">
+  <div class="team away"><span class="pes">West Glamorgan City</span><span class="real">(Swansea City)</span></div>
+  <div class="rverd"><span class="verdict hit">Outcome called &middot; 1 pt</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">Teesside</span><span class="real">(Middlesbrough)</span></div>
+  <img class="badge" src="assets/emblems/teesside.webp" alt="Teesside badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;1</span><span class="pred">We said 1&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/derbyshire.webp" alt="Derbyshire badge" loading="lazy">
+  <div class="team away"><span class="pes">Derbyshire</span><span class="real">(Derby County)</span></div>
+  <div class="rverd"><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+</li>
+<li class="rrow alt">
+  <div class="team home"><span class="pes">Hertfordshire</span><span class="real">(Watford)</span></div>
+  <img class="badge" src="assets/emblems/hertfordshire.webp" alt="Hertfordshire badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;2</span><span class="pred">We said 1&ndash;2</span></div>
+  <img class="badge" src="assets/emblems/gl-blue-white.webp" alt="GL Blue White badge" loading="lazy">
+  <div class="team away"><span class="pes">GL Blue White</span><span class="real">(Millwall)</span></div>
+  <div class="rverd"><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">South Wales</span><span class="real">(Cardiff City)</span></div>
+  <img class="badge" src="assets/emblems/south-wales.webp" alt="South Wales badge" loading="lazy">
+  <div class="rscore"><span class="actual">3&ndash;2</span><span class="pred">We said 3&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/lincolnshire.webp" alt="Lincolnshire badge" loading="lazy">
+  <div class="team away"><span class="pes">Lincolnshire</span><span class="real">(Lincoln City)</span></div>
+  <div class="rverd"><span class="verdict hit">Outcome called &middot; 1 pt</span></div>
+</li>
+<li class="rrow alt">
+  <div class="team home"><span class="pes">South East London Reds</span><span class="real">(Charlton Athletic)</span></div>
+  <img class="badge" src="assets/emblems/south-east-london-reds.webp" alt="South East London Reds badge" loading="lazy">
+  <div class="rscore"><span class="actual">2&ndash;1</span><span class="pred">We said 1&ndash;2</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-city.webp" alt="West Midlands City badge" loading="lazy">
+  <div class="team away"><span class="pes">West Midlands City</span><span class="real">(Birmingham City)</span></div>
+  <div class="rverd"><span class="verdict miss">No points</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">Norfolk City</span><span class="real">(Norwich City)</span></div>
+  <img class="badge" src="assets/emblems/norfolk-city.webp" alt="Norfolk City badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;1</span><span class="pred">We said 1&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/north-wales.webp" alt="North Wales badge" loading="lazy">
+  <div class="team away"><span class="pes">North Wales</span><span class="real">(Wrexham)</span></div>
+  <div class="rverd"><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+</li>
+<li class="rrow alt">
+  <div class="team home"><span class="pes">Pompy</span><span class="real">(Portsmouth)</span></div>
+  <img class="badge" src="assets/emblems/pompy.webp" alt="Pompy badge" loading="lazy">
+  <div class="rscore"><span class="actual">0&ndash;2</span><span class="pred">We said 0&ndash;2</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-stripes.webp" alt="West Midlands Stripes badge" loading="lazy">
+  <div class="team away"><span class="pes">West Midlands Stripes</span><span class="real">(West Bromwich Albion)</span></div>
+  <div class="rverd"><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">ST Red</span><span class="real">(Stoke City)</span></div>
+  <img class="badge" src="assets/emblems/st-red.webp" alt="ST Red badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;0</span><span class="pred">We said 1&ndash;0</span></div>
+  <img class="badge" src="assets/emblems/north-west-london.webp" alt="North West London badge" loading="lazy">
+  <div class="team away"><span class="pes">North West London</span><span class="real">(Queens Park Rangers)</span></div>
+  <div class="rverd"><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+</li>
+<li class="rrow alt">
+  <div class="team home"><span class="pes">WM Gold</span><span class="real">(Wolverhampton Wanderers)</span></div>
+  <img class="badge" src="assets/emblems/wm-gold.webp" alt="WM Gold badge" loading="lazy">
+  <div class="rscore"><span class="actual">4&ndash;1</span><span class="pred">We said 1&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/hampshire-red.webp" alt="Hampshire Red badge" loading="lazy">
+  <div class="team away"><span class="pes">Hampshire Red</span><span class="real">(Southampton)</span></div>
+  <div class="rverd"><span class="verdict miss">No points</span></div>
+</li>
+<li class="rrow">
+  <div class="team home"><span class="pes">Lancashire Claret</span><span class="real">(Burnley)</span></div>
+  <img class="badge" src="assets/emblems/lancashire-claret.webp" alt="Lancashire Claret badge" loading="lazy">
+  <div class="rscore"><span class="actual">1&ndash;1</span><span class="pred">We said 0&ndash;1</span></div>
+  <img class="badge" src="assets/emblems/ln-white.webp" alt="LN White badge" loading="lazy">
+  <div class="team away"><span class="pes">LN White</span><span class="real">(Preston North End)</span></div>
+  <div class="rverd"><span class="verdict miss">No points</span></div>
+</li>
+      </ul>
+    </details>
+  </section>
+
+  <section class="scorecard" data-league="prem" aria-labelledby="score-prem-h">
+    <div class="sec-head">
+      <h2 id="score-prem-h">Our Score Sheet</h2>
+      <span class="sub">Premier League &middot; this gameweek &middot; Matchweek 14 &middot; opening sheet</span>
+    </div>
+    <div class="record in-section" aria-label="Premier League record, Matchweek 14 so far">
+      <div class="stat"><div class="num">10</div><div class="lab">Results in</div></div>
+      <div class="stat"><div class="num">4 / 10</div><div class="lab">Outcomes called</div></div>
+      <div class="stat"><div class="num">2</div><div class="lab">Exact scores</div></div>
+      <div class="stat"><div class="num">8 pts</div><div class="lab">Points so far</div></div>
+      <div class="stat"><div class="num">0.80</div><div class="lab">Points per game</div></div>
+      <div class="stat"><div class="num">40%</div><div class="lab">Outcomes called rate</div></div>
+      <p class="record-note">Premier League record, Matchweek 14: 8 points from 10 graded games, two of them exact scores &mdash; the matchweek is complete. This is the channel&rsquo;s opening Premier League sheet.</p>
+    </div>
+  </section>
+
+  <section class="lastweek" data-league="prem" aria-labelledby="last-prem-h">
+    <div class="sec-head">
+      <h2 id="last-prem-h">This Gameweek&rsquo;s Sheet</h2>
+      <span class="pill">Opening sheet &middot; Channel record</span>
+      <span class="sub">Premier League &middot; Matchweek 14 &middot; Sat 5 Dec &ndash; Sun 6 Dec 2026 &middot; all results in</span>
+    </div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="brandline"><img src="assets/logo-avatar.webp" alt=""><span class="brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</span></div>
+        <div class="league">PREMIER LEAGUE PREDICTIONS</div>
+      </div>
+      <div class="sheet-bar">MATCHWEEK 14 &middot; SAT 5 DEC &ndash; SUN 6 DEC 2026</div>
+      <ul class="rows">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Chelsea" data-live-away="Liverpool" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">London FC</span><span class="real">(Chelsea)</span></div>
+  <img class="badge" src="assets/emblems/london-fc.webp" alt="London FC badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ on" aria-label="Picked: D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/merseyside-red.webp" alt="Merseyside Red badge" loading="lazy">
+  <div class="team away"><span class="pes">Merseyside Red</span><span class="real">(Liverpool)</span></div>
+  <div class="score" aria-label="Predicted score 2 2"><span class="box">2</span><span class="dash">&ndash;</span><span class="box">2</span></div>
+  <div class="lstatus"><span class="lactual">3&ndash;0</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Aston Villa" data-live-away="Crystal Palace" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">West Midlands Village</span><span class="real">(Aston Villa)</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-village.webp" alt="West Midlands Village badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ on" aria-label="Picked: H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/south-norwood.webp" alt="South Norwood badge" loading="lazy">
+  <div class="team away"><span class="pes">South Norwood</span><span class="real">(Crystal Palace)</span></div>
+  <div class="score" aria-label="Predicted score 2 0"><span class="box">2</span><span class="dash">&ndash;</span><span class="box">0</span></div>
+  <div class="lstatus"><span class="lactual">3&ndash;3</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="AFC Bournemouth" data-live-away="Hull City" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">East Dorsetshire</span><span class="real">(AFC Bournemouth)</span></div>
+  <img class="badge" src="assets/emblems/east-dorsetshire.webp" alt="East Dorsetshire badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ on" aria-label="Picked: D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/yorkshire-orange.webp" alt="Yorkshire Orange badge" loading="lazy">
+  <div class="team away"><span class="pes">Yorkshire Orange</span><span class="real">(Hull City)</span></div>
+  <div class="score" aria-label="Predicted score 1 1"><span class="box">1</span><span class="dash">&ndash;</span><span class="box">1</span></div>
+  <div class="lstatus"><span class="lactual">0&ndash;2</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Leeds United" data-live-away="Ipswich Town" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">Yorkshire Whites</span><span class="real">(Leeds United)</span></div>
+  <img class="badge" src="assets/emblems/yorkshire-whites.webp" alt="Yorkshire Whites badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ on" aria-label="Picked: H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/east-anglia-town.webp" alt="East Anglia Town badge" loading="lazy">
+  <div class="team away"><span class="pes">East Anglia Town</span><span class="real">(Ipswich Town)</span></div>
+  <div class="score" aria-label="Predicted score 2 1"><span class="box">2</span><span class="dash">&ndash;</span><span class="box">1</span></div>
+  <div class="lstatus"><span class="lactual">2&ndash;1</span><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Manchester United" data-live-away="Coventry City" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">Man Red</span><span class="real">(Manchester United)</span></div>
+  <img class="badge" src="assets/emblems/man-red.webp" alt="Man Red badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ on" aria-label="Picked: H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/west-midlands-sky.webp" alt="West Midlands Sky badge" loading="lazy">
+  <div class="team away"><span class="pes">West Midlands Sky</span><span class="real">(Coventry City)</span></div>
+  <div class="score" aria-label="Predicted score 2 0"><span class="box">2</span><span class="dash">&ndash;</span><span class="box">0</span></div>
+  <div class="lstatus"><span class="lactual">3&ndash;1</span><span class="verdict hit">Outcome called &middot; 1 pt</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Nottingham Forest" data-live-away="Brighton &amp; Hove Albion" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">Notts Reds</span><span class="real">(Nottingham Forest)</span></div>
+  <img class="badge" src="assets/emblems/notts-red.webp" alt="Notts Reds badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ on" aria-label="Picked: A"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span></div></div>
+  <img class="badge" src="assets/emblems/east-sussex.webp" alt="East Sussex badge" loading="lazy">
+  <div class="team away"><span class="pes">East Sussex</span><span class="real">(Brighton &amp; Hove Albion)</span></div>
+  <div class="score" aria-label="Predicted score 0 1"><span class="box">0</span><span class="dash">&ndash;</span><span class="box">1</span></div>
+  <div class="lstatus"><span class="lactual">0&ndash;0</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Brentford" data-live-away="Manchester City" data-live-date="2026-12-05">
+  <div class="team home"><span class="pes">Hounslow</span><span class="real">(Brentford)</span></div>
+  <img class="badge" src="assets/emblems/hounslow.webp" alt="Hounslow badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ on" aria-label="Picked: D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/man-blue.webp" alt="Man Blue badge" loading="lazy">
+  <div class="team away"><span class="pes">Man Blue</span><span class="real">(Manchester City)</span></div>
+  <div class="score" aria-label="Predicted score 1 1"><span class="box">1</span><span class="dash">&ndash;</span><span class="box">1</span></div>
+  <div class="lstatus"><span class="lactual">1&ndash;1</span><span class="verdict exact">Exact score &middot; 3 pts</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Everton" data-live-away="Fulham" data-live-date="2026-12-06">
+  <div class="team home"><span class="pes">Merseyside Blue</span><span class="real">(Everton)</span></div>
+  <img class="badge" src="assets/emblems/merseyside-blue.webp" alt="Merseyside Blue badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ on" aria-label="Picked: H"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/west-london-white.webp" alt="West London White badge" loading="lazy">
+  <div class="team away"><span class="pes">West London White</span><span class="real">(Fulham)</span></div>
+  <div class="score" aria-label="Predicted score 1 0"><span class="box">1</span><span class="dash">&ndash;</span><span class="box">0</span></div>
+  <div class="lstatus"><span class="lactual">2&ndash;2</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Newcastle United" data-live-away="Sunderland" data-live-date="2026-12-06">
+  <div class="team home"><span class="pes">Tyneside</span><span class="real">(Newcastle United)</span></div>
+  <img class="badge" src="assets/emblems/tyneside.webp" alt="Tyneside badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ on" aria-label="Picked: D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/wearside.webp" alt="Wearside badge" loading="lazy">
+  <div class="team away"><span class="pes">Wearside</span><span class="real">(Sunderland)</span></div>
+  <div class="score" aria-label="Predicted score 0 0"><span class="box">0</span><span class="dash">&ndash;</span><span class="box">0</span></div>
+  <div class="lstatus"><span class="lactual">0&ndash;1</span><span class="verdict miss">No points</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Tottenham Hotspur" data-live-away="Arsenal" data-live-date="2026-12-06">
+  <div class="team home"><span class="pes">North East London</span><span class="real">(Tottenham Hotspur)</span></div>
+  <img class="badge" src="assets/emblems/north-east-london.webp" alt="North East London badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ on" aria-label="Picked: D"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12.5 9.5 18 20 6.5" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/north-london.webp" alt="North London badge" loading="lazy">
+  <div class="team away"><span class="pes">North London</span><span class="real">(Arsenal)</span></div>
+  <div class="score" aria-label="Predicted score 2 2"><span class="box">2</span><span class="dash">&ndash;</span><span class="box">2</span></div>
+  <div class="lstatus"><span class="lactual">1&ndash;1</span><span class="verdict hit">Outcome called &middot; 1 pt</span></div>
+
+      </ul>
+    </div>
+  </section>
+
+  <section class="archive" data-league="prem" aria-labelledby="arch-prem-h">
+    <div class="sec-head">
+      <h2 id="arch-prem-h">Archive</h2>
+      <span class="sub">Completed gameweeks &middot; newest first</span>
+    </div>
+    <p class="arch-empty">No completed gameweeks yet.</p>
+  </section>
+
+  <section class="next" data-league="prem" aria-labelledby="next-h">
+    <div class="sec-head">
+      <h2 id="next-h">Your Call</h2>
+      <span class="pill soon">Picks lock Sat 12 Dec, 15:00</span>
+      <span class="sub">Premier League &middot; Matchweek 15 &middot; Sat 12 Dec &ndash; Mon 14 Dec 2026</span>
+    </div>
+    <div class="sheet">
+      <div class="sheet-head">
+        <div class="brandline"><img src="assets/logo-avatar.webp" alt=""><span class="brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</span></div>
+        <div class="league">PREMIER LEAGUE PREDICTIONS</div>
+      </div>
+      <div class="sheet-bar">MATCHWEEK 15 &middot; SAT 12 DEC &ndash; MON 14 DEC 2026</div>
+      <ul class="rows">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Fulham" data-live-away="Brentford" data-live-date="2026-12-12">
+  <div class="team home"><span class="pes">West London White</span><span class="real">(Fulham)</span></div>
+  <img class="badge" src="assets/emblems/west-london-white.webp" alt="West London White badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/hounslow.webp" alt="Hounslow badge" loading="lazy">
+  <div class="team away"><span class="pes">Hounslow</span><span class="real">(Brentford)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span> <span class="feat">Derby Day</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Ipswich Town" data-live-away="Newcastle United" data-live-date="2026-12-12">
+  <div class="team home"><span class="pes">East Anglia Town</span><span class="real">(Ipswich Town)</span></div>
+  <img class="badge" src="assets/emblems/east-anglia-town.webp" alt="East Anglia Town badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/tyneside.webp" alt="Tyneside badge" loading="lazy">
+  <div class="team away"><span class="pes">Tyneside</span><span class="real">(Newcastle United)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Liverpool" data-live-away="Leeds United" data-live-date="2026-12-12">
+  <div class="team home"><span class="pes">Merseyside Red</span><span class="real">(Liverpool)</span></div>
+  <img class="badge" src="assets/emblems/merseyside-red.webp" alt="Merseyside Red badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/yorkshire-whites.webp" alt="Yorkshire Whites badge" loading="lazy">
+  <div class="team away"><span class="pes">Yorkshire Whites</span><span class="real">(Leeds United)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Manchester City" data-live-away="Chelsea" data-live-date="2026-12-12">
+  <div class="team home"><span class="pes">Man Blue</span><span class="real">(Manchester City)</span></div>
+  <img class="badge" src="assets/emblems/man-blue.webp" alt="Man Blue badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/london-fc.webp" alt="London FC badge" loading="lazy">
+  <div class="team away"><span class="pes">London FC</span><span class="real">(Chelsea)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SAT 12 DEC · 17:30</span> <span class="feat">Big Match</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Brighton &amp; Hove Albion" data-live-away="Everton" data-live-date="2026-12-13">
+  <div class="team home"><span class="pes">East Sussex</span><span class="real">(Brighton &amp; Hove Albion)</span></div>
+  <img class="badge" src="assets/emblems/east-sussex.webp" alt="East Sussex badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/merseyside-blue.webp" alt="Merseyside Blue badge" loading="lazy">
+  <div class="team away"><span class="pes">Merseyside Blue</span><span class="real">(Everton)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Sunderland" data-live-away="Nottingham Forest" data-live-date="2026-12-13">
+  <div class="team home"><span class="pes">Wearside</span><span class="real">(Sunderland)</span></div>
+  <img class="badge" src="assets/emblems/wearside.webp" alt="Wearside badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/notts-red.webp" alt="Notts Reds badge" loading="lazy">
+  <div class="team away"><span class="pes">Notts Reds</span><span class="real">(Nottingham Forest)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Arsenal" data-live-away="AFC Bournemouth" data-live-date="2026-12-13">
+  <div class="team home"><span class="pes">North London</span><span class="real">(Arsenal)</span></div>
+  <img class="badge" src="assets/emblems/north-london.webp" alt="North London badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/east-dorsetshire.webp" alt="East Dorsetshire badge" loading="lazy">
+  <div class="team away"><span class="pes">East Dorsetshire</span><span class="real">(AFC Bournemouth)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Coventry City" data-live-away="Aston Villa" data-live-date="2026-12-13">
+  <div class="team home"><span class="pes">West Midlands Sky</span><span class="real">(Coventry City)</span></div>
+  <img class="badge" src="assets/emblems/west-midlands-sky.webp" alt="West Midlands Sky badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/west-midlands-village.webp" alt="West Midlands Village badge" loading="lazy">
+  <div class="team away"><span class="pes">West Midlands Village</span><span class="real">(Aston Villa)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SUN 13 DEC · 16:30</span> <span class="feat">Derby Day</span></div>
+
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Crystal Palace" data-live-away="Manchester United" data-live-date="2026-12-13">
+  <div class="team home"><span class="pes">South Norwood</span><span class="real">(Crystal Palace)</span></div>
+  <img class="badge" src="assets/emblems/south-norwood.webp" alt="South Norwood badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/man-red.webp" alt="Man Red badge" loading="lazy">
+  <div class="team away"><span class="pes">Man Red</span><span class="real">(Manchester United)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">SUN 13 DEC · 19:00</span> <span class="feat">Six-Pointer</span></div>
+
+<li class="srow live" data-live-league="eng.1" data-live-home="Hull City" data-live-away="Tottenham Hotspur" data-live-date="2026-12-14">
+  <div class="team home"><span class="pes">Yorkshire Orange</span><span class="real">(Hull City)</span></div>
+  <img class="badge" src="assets/emblems/yorkshire-orange.webp" alt="Yorkshire Orange badge" loading="lazy">
+  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <img class="badge" src="assets/emblems/north-east-london.webp" alt="North East London badge" loading="lazy">
+  <div class="team away"><span class="pes">North East London</span><span class="real">(Tottenham Hotspur)</span></div>
+  <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
+  <div class="lstatus"><span class="mstatus">MON 14 DEC · 20:00</span></div>
+
+      </ul>
+    </div>
+    <p class="card-note" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">Our picks are <strong>not in yet</strong> &mdash; they lock at the first kick-off, <strong>Saturday 12 Dec at 15:00</strong>. Until then this sheet is yours to fill in: circle H, D or A for every game and write your scores in the boxes.</p>
+    <div class="card poll">
+      <h3>THIS WEEK&rsquo;S POLL</h3>
+      <p class="q">Who wins the big one?</p>
+      <p>Man Blue v London FC is the Big Match of Matchweek 15. Have your say before lock-in &mdash; vote on our socials ahead of the first kick-off on Saturday.</p>
+      <div class="poll-links">
+      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
+            <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
+            <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
+            <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
+      </div>
+    </div>
+
+  </section>
+
+  <section class="howit" aria-labelledby="how-h">
+    <div class="sec-head"><h2 id="how-h">How the Sheet Works</h2></div>
+    <div class="how">
+      <div class="item">
+        <h3>Simple scoring</h3>
+        <p><strong>1 point</strong> for calling the right outcome, home, draw or away. <strong>3 points</strong> in total for the exact score. Maximum 36 points in a Championship week, 30 in a Premier League week.</p>
+      </div>
+      <div class="item">
+        <h3>Set in advance, and odds-free</h3>
+        <p>The house rule: predictions are set before the first kick-off and <strong>never edited afterwards</strong>, right or wrong. And there are no odds, stakes or bookmakers here, just the sheet and the record.</p>
+      </div>
+    </div>
+  </section>
+  </div>
+
+  <div id="view-play" hidden>
+  <section class="playalong" aria-labelledby="play-h">
+    <div class="sec-head">
+      <h2 id="play-h">Play Along at Home</h2>
+      <span class="pill">Print your own</span>
+      <span class="sub">Fill it in before kick-off, tick it live</span>
+    </div>
+
+    <div class="playalong-intro">
+      <h3 style="font-size:16.5px;font-weight:800;color:var(--frame)">Your sheet, your call</h3>
+      <p>Print a blank sheet for this gameweek, write your name on it, circle <strong>H, D or A</strong> for every game and fill in your score in the boxes &mdash; just like ours. Lock it before the first kick-off (house rule: no editing after), then tick along as the results come in and score it the same way we do: <strong>1 point for the right outcome, 3 points total for the exact score</strong>.</p>
+      <p style="margin-top:8px">One sheet each, winner takes the bragging rights. Print both leagues if you&rsquo;re doing the full weekend.</p>
+      <div class="print-actions" role="group" aria-label="Choose which blank sheet to show">
+        <button type="button" class="printbtn primary" data-show-sheet="both" aria-pressed="true">Show both sheets</button>
+        <button type="button" class="printbtn secondary" data-show-sheet="prem" aria-pressed="false">Premier League only</button>
+        <button type="button" class="printbtn secondary" data-show-sheet="champ" aria-pressed="false">Championship only</button>
+      </div>
+      <p class="print-hint" id="printHint" aria-live="polite">Pick a sheet above, then print it from your browser: on your phone use <strong>Share &rarr; Print</strong>, on a computer <strong>Ctrl/Cmd + P</strong>. Only the blank sheet(s) you&rsquo;ve picked and the mates table will print.</p>
+    </div>
+
+    <div class="print-sheets" id="printSheets">
+      <!-- BLANK PREMIER LEAGUE SHEET -->
+      <article class="blank-sheet" data-blank="prem" aria-label="Blank Premier League Matchweek 15 sheet to print and fill in">
+        <div class="blank-sheet-head">
+          <div class="b-brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</div>
+          <div class="b-league">PREMIER LEAGUE &mdash; MY PREDICTIONS</div>
+          <div class="b-meta">MATCHWEEK 15 &middot; SAT 12 DEC &ndash; MON 14 DEC 2026</div>
+        </div>
+        <div class="name-line"><span>Name: <span class="fill">&nbsp;</span></span><span>Locked before kick-off &#9744;</span></div>
+        <div class="b-bar">TICK H / D / A &middot; WRITE YOUR SCORE IN THE BOXES</div>
+        <div>
+          <div class="brow"><div class="team home"><span class="pes">West London White</span><span class="real">(Fulham)</span></div><img class="badge" src="assets/emblems/west-london-white.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/hounslow.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Hounslow</span><span class="real">(Brentford)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">East Anglia Town</span><span class="real">(Ipswich Town)</span></div><img class="badge" src="assets/emblems/east-anglia-town.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/tyneside.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Tyneside</span><span class="real">(Newcastle United)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Merseyside Red</span><span class="real">(Liverpool)</span></div><img class="badge" src="assets/emblems/merseyside-red.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/yorkshire-whites.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Yorkshire Whites</span><span class="real">(Leeds United)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Man Blue</span><span class="real">(Manchester City)</span></div><img class="badge" src="assets/emblems/man-blue.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/london-fc.webp" alt="" loading="lazy"><div class="team away"><span class="pes">London FC</span><span class="real">(Chelsea) &middot; Big Match</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">East Sussex</span><span class="real">(Brighton)</span></div><img class="badge" src="assets/emblems/east-sussex.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/merseyside-blue.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Merseyside Blue</span><span class="real">(Everton)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Wearside</span><span class="real">(Sunderland)</span></div><img class="badge" src="assets/emblems/wearside.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/notts-red.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Notts Reds</span><span class="real">(Nottingham Forest)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">North London</span><span class="real">(Arsenal)</span></div><img class="badge" src="assets/emblems/north-london.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/east-dorsetshire.webp" alt="" loading="lazy"><div class="team away"><span class="pes">East Dorsetshire</span><span class="real">(AFC Bournemouth)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">West Midlands Sky</span><span class="real">(Coventry City)</span></div><img class="badge" src="assets/emblems/west-midlands-sky.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/west-midlands-village.webp" alt="" loading="lazy"><div class="team away"><span class="pes">West Midlands Village</span><span class="real">(Aston Villa)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">South Norwood</span><span class="real">(Crystal Palace)</span></div><img class="badge" src="assets/emblems/south-norwood.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/man-red.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Man Red</span><span class="real">(Manchester United)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Yorkshire Orange</span><span class="real">(Hull City)</span></div><img class="badge" src="assets/emblems/yorkshire-orange.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/north-east-london.webp" alt="" loading="lazy"><div class="team away"><span class="pes">North East London</span><span class="real">(Tottenham Hotspur)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+        </div>
+        <div class="blank-foot"><span class="scoring-key">1 pt right outcome &middot; 3 pts exact score</span><span class="totalbox">MY TOTAL: ___ / 30</span></div>
+      </article>
+
+      <!-- BLANK CHAMPIONSHIP SHEET -->
+      <article class="blank-sheet" data-blank="champ" aria-label="Blank Championship Matchday 20 sheet to print and fill in">
+        <div class="blank-sheet-head">
+          <div class="b-brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</div>
+          <div class="b-league">CHAMPIONSHIP &mdash; MY PREDICTIONS</div>
+          <div class="b-meta">MATCHDAY 20 &middot; TUE 8 DEC &ndash; WED 9 DEC 2026</div>
+        </div>
+        <div class="name-line"><span>Name: <span class="fill">&nbsp;</span></span><span>Locked before kick-off &#9744;</span></div>
+        <div class="b-bar">TICK H / D / A &middot; WRITE YOUR SCORE IN THE BOXES</div>
+        <div>
+          <div class="brow"><div class="team home"><span class="pes">Lancashire</span><span class="real">(Blackburn Rovers)</span></div><img class="badge" src="assets/emblems/lancashire.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/norfolk-city.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Norfolk City</span><span class="real">(Norwich City)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">GL Blue White</span><span class="real">(Millwall)</span></div><img class="badge" src="assets/emblems/gl-blue-white.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/south-yorkshire.webp" alt="" loading="lazy"><div class="team away"><span class="pes">South Yorkshire</span><span class="real">(Sheffield United)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">North West London</span><span class="real">(QPR)</span></div><img class="badge" src="assets/emblems/north-west-london.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/wm-gold.webp" alt="" loading="lazy"><div class="team away"><span class="pes">WM Gold</span><span class="real">(Wolves)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">West Glamorgan City</span><span class="real">(Swansea City)</span></div><img class="badge" src="assets/emblems/west-glamorgan-city.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/middlebrook.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Middlebrook</span><span class="real">(Bolton Wanderers)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">West Midlands Stripes</span><span class="real">(West Brom)</span></div><img class="badge" src="assets/emblems/west-midlands-stripes.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/south-wales.webp" alt="" loading="lazy"><div class="team away"><span class="pes">South Wales</span><span class="real">(Cardiff City)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">North Wales</span><span class="real">(Wrexham)</span></div><img class="badge" src="assets/emblems/north-wales.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/south-east-london-reds.webp" alt="" loading="lazy"><div class="team away"><span class="pes">South East London Reds</span><span class="real">(Charlton Athletic)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">West Midlands City</span><span class="real">(Birmingham City)</span></div><img class="badge" src="assets/emblems/west-midlands-city.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/hertfordshire.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Hertfordshire</span><span class="real">(Watford)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">East London</span><span class="real">(West Ham United)</span></div><img class="badge" src="assets/emblems/east-london.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/teesside.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Teesside</span><span class="real">(Middlesbrough)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">LN White</span><span class="real">(Preston North End)</span></div><img class="badge" src="assets/emblems/ln-white.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/pompy.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Pompy</span><span class="real">(Portsmouth)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Derbyshire</span><span class="real">(Derby County)</span></div><img class="badge" src="assets/emblems/derbyshire.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/sw-red.webp" alt="" loading="lazy"><div class="team away"><span class="pes">SW Red</span><span class="real">(Bristol City)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Lincolnshire</span><span class="real">(Lincoln City)</span></div><img class="badge" src="assets/emblems/lincolnshire.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/st-red.webp" alt="" loading="lazy"><div class="team away"><span class="pes">ST Red</span><span class="real">(Stoke City)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+          <div class="brow"><div class="team home"><span class="pes">Hampshire Red</span><span class="real">(Southampton)</span></div><img class="badge" src="assets/emblems/hampshire-red.webp" alt="" loading="lazy"><div class="empty-circs"><span class="empty-circ">H</span><span class="empty-circ">D</span><span class="empty-circ">A</span></div><img class="badge" src="assets/emblems/lancashire-claret.webp" alt="" loading="lazy"><div class="team away"><span class="pes">Lancashire Claret</span><span class="real">(Burnley)</span></div><div class="empty-score"><span class="ebox"></span><span class="dash">&ndash;</span><span class="ebox"></span></div></div>
+        </div>
+        <div class="blank-foot"><span class="scoring-key">1 pt right outcome &middot; 3 pts exact score</span><span class="totalbox">MY TOTAL: ___ / 36</span></div>
+      </article>
+    </div>
+
+    <div class="mates-table" aria-label="Blank score table for playing with mates">
+      <h3>Mini-league with your mates</h3>
+      <p>One line per player — fill in outcomes and points at full time to see who topped the group (and who gets the forfeits!)</p>
+      <div class="mates-lines">
+        <div class="mline head"><span>#</span><span>Name</span><span>Outcomes</span><span>Points</span></div>
+        <div class="mline"><span>1</span><span></span><span></span><span></span></div>
+        <div class="mline"><span>2</span><span></span><span></span><span></span></div>
+        <div class="mline"><span>3</span><span></span><span></span><span></span></div>
+        <div class="mline"><span>4</span><span></span><span></span><span></span></div>
+        <div class="mline"><span>5</span><span></span><span></span><span></span></div>
+        <div class="mline"><span>6</span><span></span><span></span><span></span></div>
+      </div>
+    </div>
+
+  </section>
+  </div>
+
+  <footer>
+    <p class="follow-handle"><span>Follow along</span> @PixelPredictionsFC</p>
+    <div class="flinks">
+      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
+      <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
+      <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
+      <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
+    </div>
+    <p>PixelPredictions &middot; New sheet every week &middot; tinyurl.com/pixelpredictions</p>
+    <p>PixelPredictions started mid-season: the Premier League from Matchweek 14 and the Championship from Matchday 19. We don&rsquo;t backfill the weeks we missed, and we don&rsquo;t present this as a full-season score.</p>
+    <p class="fineprint">For entertainment only. These predictions are not betting, financial or gambling advice.</p>
+  </footer>
+
+</div>
+<script>
+(function(){
+  var clocks = document.querySelectorAll('.lockclock[data-lock-target]');
+  if (!clocks.length) return;
+  function pad(n){ return (n < 10 ? '0' : '') + n; }
+  function tickClock(box){
+    var target = Date.parse(box.getAttribute('data-lock-target'));
+    var state = box.querySelector('[data-state]');
+    var diff = target - Date.now();
+    if (isNaN(target)) return;
+    if (diff <= 0) {
+      box.classList.add('locked');
+      box.querySelector('[data-u="d"]').textContent = '00';
+      box.querySelector('[data-u="h"]').textContent = '00';
+      box.querySelector('[data-u="m"]').textContent = '00';
+      box.querySelector('[data-u="s"]').textContent = '00';
+      if (state) state.textContent = 'LOCKED \u00B7 SHEET IS SET';
+      return;
+    }
+    var totalSecs = Math.floor(diff / 1000);
+    var d = Math.floor(totalSecs / 86400);
+    var h = Math.floor(totalSecs % 86400 / 3600);
+    var m = Math.floor(totalSecs % 3600 / 60);
+    var s = totalSecs % 60;
+    box.querySelector('[data-u="d"]').textContent = pad(d);
+    box.querySelector('[data-u="h"]').textContent = pad(h);
+    box.querySelector('[data-u="m"]').textContent = pad(m);
+    box.querySelector('[data-u="s"]').textContent = pad(s);
+    if (state) {
+      state.textContent = d >= 1
+        ? 'Locks in ' + d + (d === 1 ? ' day' : ' days')
+        : 'Locks today \u00B7 under 24 hours';
+    }
+  }
+  function tickAll(){
+    for (var i = 0; i < clocks.length; i++) tickClock(clocks[i]);
+  }
+  tickAll();
+  setInterval(tickAll, 1000);
+})();
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('.tabs button[data-league-tab]');
+  var blocks = document.querySelectorAll('[data-league]');
+  if (!btns.length) return;
+  function show(league){
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      btns[i].setAttribute('aria-pressed', btns[i].getAttribute('data-league-tab') === league ? 'true' : 'false');
+    }
+    for (i = 0; i < blocks.length; i++) {
+      blocks[i].hidden = blocks[i].getAttribute('data-league') !== league;
+    }
+  }
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener('click', function(){ show(this.getAttribute('data-league-tab')); });
+  }
+  show('prem');
+})();
+</script>
+<script>
+(function(){
+  var vbtns = document.querySelectorAll('[data-view-tab]');
+  var vSheet = document.getElementById('view-sheet');
+  var vPlay = document.getElementById('view-play');
+  if (!vbtns.length || !vSheet || !vPlay) return;
+  function showView(view){
+    var i;
+    for (i = 0; i < vbtns.length; i++) {
+      vbtns[i].setAttribute('aria-pressed', vbtns[i].getAttribute('data-view-tab') === view ? 'true' : 'false');
+    }
+    vSheet.hidden = view !== 'sheet';
+    vPlay.hidden = view !== 'play';
+    window.scrollTo({top: 0, behavior: 'smooth'});
+  }
+  for (var k = 0; k < vbtns.length; k++) {
+    vbtns[k].addEventListener('click', function(){ showView(this.getAttribute('data-view-tab')); });
+  }
+  var gotoPlay = document.querySelector('[data-goto-play]');
+  if (gotoPlay) gotoPlay.addEventListener('click', function(){ showView('play'); });
+  showView('sheet');
+})();
+</script>
+<script>
+(function(){
+  var btns = document.querySelectorAll('[data-show-sheet]');
+  var hint = document.getElementById('printHint');
+  var sheets = document.querySelectorAll('.blank-sheet[data-blank]');
+  if (!btns.length) return;
+  var labels = {both:'<strong>Both blank sheets</strong> are showing below', prem:'<strong>Premier League sheet only</strong> is showing below', champ:'<strong>Championship sheet only</strong> is showing below'};
+  function show(which){
+    var i;
+    for (i = 0; i < btns.length; i++) {
+      var on = btns[i].getAttribute('data-show-sheet') === which;
+      btns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+      btns[i].classList.toggle('primary', on);
+      btns[i].classList.toggle('secondary', !on);
+    }
+    for (i = 0; i < sheets.length; i++) {
+      sheets[i].hidden = which !== 'both' && sheets[i].getAttribute('data-blank') !== which;
+    }
+    document.body.setAttribute('data-print', which);
+    if (hint) hint.innerHTML = labels[which] + ' &mdash; print from your browser with <strong>Share &rarr; Print</strong> on your phone or <strong>Ctrl/Cmd + P</strong> on a computer, and only what&rsquo;s picked will come out, plus the mates table.';
+  }
+  for (var k = 0; k < btns.length; k++) {
+    btns[k].addEventListener('click', function(){ show(this.getAttribute('data-show-sheet')); });
+  }
+})();
+</script>
+<script>
+(function(){
+  /* Live-scores overlay: fixture rows carry data-live-* attributes, and this
+     script reads ESPN's scoreboard directly in the visitor's browser,
+     updating only each row's status area (live score while in play, FULL TIME
+     with the final score at the end). It never touches predictions, verdicts,
+     points or totals, and never grades anything. If the fetch fails, is
+     blocked, or finds no match, the published content stays exactly as
+     published: the overlay is an enhancement, never a dependency. */
+  var rows = document.querySelectorAll('.srow[data-live-league]');
+  if (!rows.length || !window.fetch) return;
+  var API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/';
+  var MAX_POLLS = 480; /* hard stop: about 8 hours of 60-second polling */
+  var polls = 0;
+  var wantMore = false;
+
+  function norm(s){
+    return String(s || '').toLowerCase().replace(/&/g, 'and').replace(/\s+/g, ' ').replace(/^\s+|\s+$/g, '');
+  }
+  function fkey(league, home, away){ return league + '|' + norm(home) + '|' + norm(away); }
+
+  var byKey = {};
+  for (var i = 0; i < rows.length; i++) {
+    byKey[fkey(rows[i].getAttribute('data-live-league'), rows[i].getAttribute('data-live-home'), rows[i].getAttribute('data-live-away'))] = rows[i];
+  }
+
+  function applyResult(row, info){
+    var box = row.querySelector('.lstatus');
+    if (!box || info.homeScore == null || info.awayScore == null) return;
+    var score = String(info.homeScore) + '\u2013' + String(info.awayScore);
+    var actual = box.querySelector('.lactual');
+    var status = box.querySelector('.mstatus');
+    if (info.state === 'in') {
+      var liveLabel = 'LIVE \u00B7 ' + score + (info.detail ? ' \u00B7 ' + info.detail : '');
+      if (status) {
+        status.className = 'mstatus inplay';
+        status.textContent = liveLabel;
+      } else if (actual) {
+        actual.textContent = score;
+        var pill = box.querySelector('[data-live-pill]');
+        if (!pill) {
+          pill = document.createElement('span');
+          pill.setAttribute('data-live-pill', '1');
+          box.insertBefore(pill, box.firstChild);
+        }
+        pill.className = 'mstatus inplay';
+        pill.textContent = 'LIVE' + (info.detail ? ' \u00B7 ' + info.detail : '');
+      }
+    } else { /* full time */
+      if (status) {
+        status.className = 'mstatus ft';
+        status.textContent = 'FULL TIME \u00B7 ' + score;
+      } else if (actual) {
+        actual.textContent = score;
+        var fpill = box.querySelector('[data-live-pill]');
+        if (!fpill) {
+          fpill = document.createElement('span');
+          fpill.setAttribute('data-live-pill', '1');
+          box.insertBefore(fpill, box.firstChild);
+        }
+        fpill.className = 'mstatus ft';
+        fpill.textContent = 'FULL TIME';
+      }
+    }
+  }
+
+  function openJobs(){
+    var need = {}, any = false;
+    for (var i = 0; i < rows.length; i++) {
+      if (rows[i].getAttribute('data-live-final')) continue;
+      var j = rows[i].getAttribute('data-live-league') + '|' + rows[i].getAttribute('data-live-date').replace(/-/g, '');
+      need[j] = true; any = true;
+    }
+    return any ? need : null;
+  }
+
+  function todayStr(){
+    var d = new Date();
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate());
+  }
+
+  function refresh(){
+    var need = openJobs();
+    if (!need) return; /* every matched fixture is final: stop polling */
+    var keys = Object.keys(need);
+    var pending = keys.length;
+    var anyInPlay = false, anyDue = false, anySuccess = false;
+    function done(){
+      if (--pending > 0) return;
+      var w = anyInPlay || anyDue || (!anySuccess && wantMore);
+      wantMore = w;
+      if (w && polls < MAX_POLLS) {
+        polls++;
+        setTimeout(refresh, 60000);
+      }
+    }
+    keys.forEach(function(j){
+      var parts = j.split('|');
+      fetch(API + parts[0] + '/scoreboard?dates=' + parts[1])
+        .then(function(res){ if (!res.ok) throw new Error('scoreboard'); return res.json(); })
+        .then(function(data){
+          anySuccess = true;
+          var events = (data && data.events) || [];
+          for (var e = 0; e < events.length; e++) {
+            var ev = events[e];
+            var comp = ev.competitions && ev.competitions[0];
+            if (!comp || !comp.competitors) continue;
+            var home = null, away = null;
+            for (var c = 0; c < comp.competitors.length; c++) {
+              if (comp.competitors[c].homeAway === 'home') home = comp.competitors[c];
+              if (comp.competitors[c].homeAway === 'away') away = comp.competitors[c];
+            }
+            if (!home || !away || !home.team || !away.team) continue;
+            var row = byKey[fkey(parts[0], home.team.displayName, away.team.displayName)];
+            if (!row) continue;
+            var st = (comp.status && comp.status.type) || {};
+            var info = {
+              state: st.state || 'pre',
+              homeScore: home.score,
+              awayScore: away.score,
+              detail: st.shortDetail || ''
+            };
+            if (info.state === 'in') anyInPlay = true;
+            if (!st.completed) {
+              var ko = Date.parse(ev.date);
+              if ((!isNaN(ko) && ko <= Date.now() + 5 * 60000) || row.getAttribute('data-live-date') === todayStr()) anyDue = true;
+            }
+            if (info.state === 'in') applyResult(row, info);
+            if (st.completed) {
+              applyResult(row, info);
+              row.setAttribute('data-live-final', '1');
+            }
+          }
+          done();
+        })
+        .catch(function(){ done(); });
+    });
+  }
+
+  refresh();
+})();
+</script>
+</body>
+</html>
