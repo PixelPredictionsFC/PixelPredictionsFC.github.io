@@ -507,6 +507,40 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
   @page{margin:12mm}
 }
 </style>
+<style id="poll-style">
+/* ---------- on-site poll (Your Call sheets only) ---------- */
+[data-poll-sheet] .srow.live{grid-template-columns:1fr 40px 152px 40px 1fr 92px 176px}
+[data-poll-sheet] .circs{gap:6px}
+button.circ.vote{
+  width:44px;height:44px;padding:0;font-family:inherit;font-size:14px;cursor:pointer;
+  -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+}
+button.circ.vote:hover{border-color:var(--frame);color:var(--frame)}
+button.circ.vote:focus-visible{outline:3px solid var(--frame);outline-offset:2px}
+button.circ.vote[disabled]{cursor:default;opacity:.55}
+button.circ.vote[disabled]:hover{border-color:#9aa7c2;color:#8492b0}
+button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)}
+.crowd{
+  display:flex;gap:6px;justify-content:center;margin-top:5px;min-height:15px;line-height:15px;
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:11.5px;color:var(--frame);
+}
+.crowd span{width:44px;text-align:center;flex:none}
+.poll-status{
+  font-family:"Silkscreen",monospace;font-weight:700;font-size:12.5px;
+  color:var(--frame);letter-spacing:.4px;margin-top:10px;
+}
+@media (max-width:640px){
+  [data-poll-sheet] .srow.live{grid-template-columns:1fr 30px 30px 1fr 74px;gap:5px;padding:8px}
+  [data-poll-sheet] .srow.live>*{grid-row:1}
+  [data-poll-sheet] .srow.live>:nth-child(1){grid-column:1}
+  [data-poll-sheet] .srow.live>:nth-child(2){grid-column:2}
+  [data-poll-sheet] .srow.live>:nth-child(4){grid-column:3}
+  [data-poll-sheet] .srow.live>:nth-child(5){grid-column:4}
+  [data-poll-sheet] .srow.live>:nth-child(6){grid-column:5}
+  [data-poll-sheet] .srow.live>:nth-child(3){grid-column:1/-1;grid-row:2;margin-top:2px}
+  [data-poll-sheet] .srow.live>:nth-child(7){grid-column:1/-1;grid-row:3}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -620,116 +654,116 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
       <span class="pill">Picks lock Tue 8 Dec, 19:45</span>
       <span class="sub">Championship &middot; Matchday 20</span>
     </div>
-    <div class="sheet">
+    <div class="sheet" data-poll-sheet="md20" data-poll-lock="2026-12-08T19:45:00Z">
       <div class="sheet-head">
         <div class="brandline"><img src="assets/logo-avatar.webp" alt=""><span class="brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</span></div>
         <div class="league">CHAMPIONSHIP PREDICTIONS</div>
       </div>
       <div class="sheet-bar">MATCHDAY 20 &middot; TUE 8 DEC &ndash; WED 9 DEC 2026</div>
       <ul class="rows">
-<li class="srow live alt" data-live-league="eng.2" data-live-home="Blackburn Rovers" data-live-away="Norwich City" data-live-date="2026-12-08">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Blackburn Rovers" data-live-away="Norwich City" data-live-date="2026-12-08" data-poll-idx="1">
   <div class="team home"><span class="pes">Lancashire</span><span class="real">(Blackburn Rovers)</span></div>
   <img class="badge" src="assets/emblems/lancashire.webp" alt="Lancashire badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/norfolk-city.webp" alt="Norfolk City badge" loading="lazy">
   <div class="team away"><span class="pes">Norfolk City</span><span class="real">(Norwich City)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="Millwall" data-live-away="Sheffield United" data-live-date="2026-12-08">
+<li class="srow live" data-live-league="eng.2" data-live-home="Millwall" data-live-away="Sheffield United" data-live-date="2026-12-08" data-poll-idx="2">
   <div class="team home"><span class="pes">GL Blue White</span><span class="real">(Millwall)</span></div>
   <img class="badge" src="assets/emblems/gl-blue-white.webp" alt="GL Blue White badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/south-yorkshire.webp" alt="South Yorkshire badge" loading="lazy">
   <div class="team away"><span class="pes">South Yorkshire</span><span class="real">(Sheffield United)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live alt" data-live-league="eng.2" data-live-home="Queens Park Rangers" data-live-away="Wolverhampton Wanderers" data-live-date="2026-12-08">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Queens Park Rangers" data-live-away="Wolverhampton Wanderers" data-live-date="2026-12-08" data-poll-idx="3">
   <div class="team home"><span class="pes">North West London</span><span class="real">(Queens Park Rangers)</span></div>
   <img class="badge" src="assets/emblems/north-west-london.webp" alt="North West London badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/wm-gold.webp" alt="WM Gold badge" loading="lazy">
   <div class="team away"><span class="pes">WM Gold</span><span class="real">(Wolverhampton Wanderers)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="Swansea City" data-live-away="Bolton Wanderers" data-live-date="2026-12-08">
+<li class="srow live" data-live-league="eng.2" data-live-home="Swansea City" data-live-away="Bolton Wanderers" data-live-date="2026-12-08" data-poll-idx="4">
   <div class="team home"><span class="pes">West Glamorgan City</span><span class="real">(Swansea City)</span></div>
   <img class="badge" src="assets/emblems/west-glamorgan-city.webp" alt="West Glamorgan City badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/middlebrook.webp" alt="Middlebrook badge" loading="lazy">
   <div class="team away"><span class="pes">Middlebrook</span><span class="real">(Bolton Wanderers)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live alt" data-live-league="eng.2" data-live-home="West Bromwich Albion" data-live-away="Cardiff City" data-live-date="2026-12-08">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="West Bromwich Albion" data-live-away="Cardiff City" data-live-date="2026-12-08" data-poll-idx="5">
   <div class="team home"><span class="pes">West Midlands Stripes</span><span class="real">(West Bromwich Albion)</span></div>
   <img class="badge" src="assets/emblems/west-midlands-stripes.webp" alt="West Midlands Stripes badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/south-wales.webp" alt="South Wales badge" loading="lazy">
   <div class="team away"><span class="pes">South Wales</span><span class="real">(Cardiff City)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="Wrexham" data-live-away="Charlton Athletic" data-live-date="2026-12-08">
+<li class="srow live" data-live-league="eng.2" data-live-home="Wrexham" data-live-away="Charlton Athletic" data-live-date="2026-12-08" data-poll-idx="6">
   <div class="team home"><span class="pes">North Wales</span><span class="real">(Wrexham)</span></div>
   <img class="badge" src="assets/emblems/north-wales.webp" alt="North Wales badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/south-east-london-reds.webp" alt="South East London Reds badge" loading="lazy">
   <div class="team away"><span class="pes">South East London Reds</span><span class="real">(Charlton Athletic)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 19:45</span></div>
 
-<li class="srow live alt" data-live-league="eng.2" data-live-home="Birmingham City" data-live-away="Watford" data-live-date="2026-12-08">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Birmingham City" data-live-away="Watford" data-live-date="2026-12-08" data-poll-idx="7">
   <div class="team home"><span class="pes">West Midlands City</span><span class="real">(Birmingham City)</span></div>
   <img class="badge" src="assets/emblems/west-midlands-city.webp" alt="West Midlands City badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/hertfordshire.webp" alt="Hertfordshire badge" loading="lazy">
   <div class="team away"><span class="pes">Hertfordshire</span><span class="real">(Watford)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 20:00</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="West Ham United" data-live-away="Middlesbrough" data-live-date="2026-12-08">
+<li class="srow live" data-live-league="eng.2" data-live-home="West Ham United" data-live-away="Middlesbrough" data-live-date="2026-12-08" data-poll-idx="8">
   <div class="team home"><span class="pes">East London</span><span class="real">(West Ham United)</span></div>
   <img class="badge" src="assets/emblems/east-london.webp" alt="East London badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/teesside.webp" alt="Teesside badge" loading="lazy">
   <div class="team away"><span class="pes">Teesside</span><span class="real">(Middlesbrough)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">TUE 8 DEC · 20:00</span></div>
 
-<li class="srow live alt" data-live-league="eng.2" data-live-home="Preston North End" data-live-away="Portsmouth" data-live-date="2026-12-09">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Preston North End" data-live-away="Portsmouth" data-live-date="2026-12-09" data-poll-idx="9">
   <div class="team home"><span class="pes">LN White</span><span class="real">(Preston North End)</span></div>
   <img class="badge" src="assets/emblems/ln-white.webp" alt="LN White badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/pompy.webp" alt="Pompy badge" loading="lazy">
   <div class="team away"><span class="pes">Pompy</span><span class="real">(Portsmouth)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="Derby County" data-live-away="Bristol City" data-live-date="2026-12-09">
+<li class="srow live" data-live-league="eng.2" data-live-home="Derby County" data-live-away="Bristol City" data-live-date="2026-12-09" data-poll-idx="10">
   <div class="team home"><span class="pes">Derbyshire</span><span class="real">(Derby County)</span></div>
   <img class="badge" src="assets/emblems/derbyshire.webp" alt="Derbyshire badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/sw-red.webp" alt="SW Red badge" loading="lazy">
   <div class="team away"><span class="pes">SW Red</span><span class="real">(Bristol City)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
 
-<li class="srow live alt" data-live-league="eng.2" data-live-home="Lincoln City" data-live-away="Stoke City" data-live-date="2026-12-09">
+<li class="srow live alt" data-live-league="eng.2" data-live-home="Lincoln City" data-live-away="Stoke City" data-live-date="2026-12-09" data-poll-idx="11">
   <div class="team home"><span class="pes">Lincolnshire</span><span class="real">(Lincoln City)</span></div>
   <img class="badge" src="assets/emblems/lincolnshire.webp" alt="Lincolnshire badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/st-red.webp" alt="ST Red badge" loading="lazy">
   <div class="team away"><span class="pes">ST Red</span><span class="real">(Stoke City)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">WED 9 DEC · 19:45</span></div>
 
-<li class="srow live" data-live-league="eng.2" data-live-home="Southampton" data-live-away="Burnley" data-live-date="2026-12-09">
+<li class="srow live" data-live-league="eng.2" data-live-home="Southampton" data-live-away="Burnley" data-live-date="2026-12-09" data-poll-idx="12">
   <div class="team home"><span class="pes">Hampshire Red</span><span class="real">(Southampton)</span></div>
   <img class="badge" src="assets/emblems/hampshire-red.webp" alt="Hampshire Red badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/lancashire-claret.webp" alt="Lancashire Claret badge" loading="lazy">
   <div class="team away"><span class="pes">Lancashire Claret</span><span class="real">(Burnley)</span></div>
   <div class="score"><span class="box"></span><span class="dash">–</span><span class="box"></span></div>
@@ -740,14 +774,9 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
     <p class="card-note" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">Our picks are <strong>not in yet</strong> &mdash; they lock at the first kick-off, <strong>Tuesday 8 Dec at 19:45</strong>. Until then this sheet is yours to fill in: circle H, D or A for every game and write your scores in the boxes.</p>
     <div class="card poll">
       <h3>THIS WEEK&rsquo;S POLL</h3>
-      <p class="q">Who takes the points on Tuesday night?</p>
-      <p>Have your say before lock-in. Vote on our socials ahead of the first kick-off and see how the crowd calls Matchday 20.</p>
-      <div class="poll-links">
-      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
-            <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
-            <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
-            <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
-      </div>
+      <p class="q">This sheet is the poll</p>
+      <p>Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call &mdash; you can change any call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Tuesday 8 Dec at 19:45</strong>, they land on this same sheet.</p>
+      <p class="poll-status" data-poll-status>Votes open until lock-in.</p>
     </div>
 
   </section>
@@ -998,98 +1027,98 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
       <span class="pill soon">Picks lock Sat 12 Dec, 15:00</span>
       <span class="sub">Premier League &middot; Matchweek 15 &middot; Sat 12 Dec &ndash; Mon 14 Dec 2026</span>
     </div>
-    <div class="sheet">
+    <div class="sheet" data-poll-sheet="mw15" data-poll-lock="2026-12-12T15:00:00Z">
       <div class="sheet-head">
         <div class="brandline"><img src="assets/logo-avatar.webp" alt=""><span class="brand"><span class="tick">&#10003;</span> PIXELPREDICTIONS</span></div>
         <div class="league">PREMIER LEAGUE PREDICTIONS</div>
       </div>
       <div class="sheet-bar">MATCHWEEK 15 &middot; SAT 12 DEC &ndash; MON 14 DEC 2026</div>
       <ul class="rows">
-<li class="srow live alt" data-live-league="eng.1" data-live-home="Fulham" data-live-away="Brentford" data-live-date="2026-12-12">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Fulham" data-live-away="Brentford" data-live-date="2026-12-12" data-poll-idx="1">
   <div class="team home"><span class="pes">West London White</span><span class="real">(Fulham)</span></div>
   <img class="badge" src="assets/emblems/west-london-white.webp" alt="West London White badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/hounslow.webp" alt="Hounslow badge" loading="lazy">
   <div class="team away"><span class="pes">Hounslow</span><span class="real">(Brentford)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span> <span class="feat">Derby Day</span></div>
 
-<li class="srow live" data-live-league="eng.1" data-live-home="Ipswich Town" data-live-away="Newcastle United" data-live-date="2026-12-12">
+<li class="srow live" data-live-league="eng.1" data-live-home="Ipswich Town" data-live-away="Newcastle United" data-live-date="2026-12-12" data-poll-idx="2">
   <div class="team home"><span class="pes">East Anglia Town</span><span class="real">(Ipswich Town)</span></div>
   <img class="badge" src="assets/emblems/east-anglia-town.webp" alt="East Anglia Town badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/tyneside.webp" alt="Tyneside badge" loading="lazy">
   <div class="team away"><span class="pes">Tyneside</span><span class="real">(Newcastle United)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span></div>
 
-<li class="srow live alt" data-live-league="eng.1" data-live-home="Liverpool" data-live-away="Leeds United" data-live-date="2026-12-12">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Liverpool" data-live-away="Leeds United" data-live-date="2026-12-12" data-poll-idx="3">
   <div class="team home"><span class="pes">Merseyside Red</span><span class="real">(Liverpool)</span></div>
   <img class="badge" src="assets/emblems/merseyside-red.webp" alt="Merseyside Red badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/yorkshire-whites.webp" alt="Yorkshire Whites badge" loading="lazy">
   <div class="team away"><span class="pes">Yorkshire Whites</span><span class="real">(Leeds United)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SAT 12 DEC · 15:00</span></div>
 
-<li class="srow live" data-live-league="eng.1" data-live-home="Manchester City" data-live-away="Chelsea" data-live-date="2026-12-12">
+<li class="srow live" data-live-league="eng.1" data-live-home="Manchester City" data-live-away="Chelsea" data-live-date="2026-12-12" data-poll-idx="4">
   <div class="team home"><span class="pes">Man Blue</span><span class="real">(Manchester City)</span></div>
   <img class="badge" src="assets/emblems/man-blue.webp" alt="Man Blue badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/london-fc.webp" alt="London FC badge" loading="lazy">
   <div class="team away"><span class="pes">London FC</span><span class="real">(Chelsea)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SAT 12 DEC · 17:30</span> <span class="feat">Big Match</span></div>
 
-<li class="srow live alt" data-live-league="eng.1" data-live-home="Brighton &amp; Hove Albion" data-live-away="Everton" data-live-date="2026-12-13">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Brighton &amp; Hove Albion" data-live-away="Everton" data-live-date="2026-12-13" data-poll-idx="5">
   <div class="team home"><span class="pes">East Sussex</span><span class="real">(Brighton &amp; Hove Albion)</span></div>
   <img class="badge" src="assets/emblems/east-sussex.webp" alt="East Sussex badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/merseyside-blue.webp" alt="Merseyside Blue badge" loading="lazy">
   <div class="team away"><span class="pes">Merseyside Blue</span><span class="real">(Everton)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
 
-<li class="srow live" data-live-league="eng.1" data-live-home="Sunderland" data-live-away="Nottingham Forest" data-live-date="2026-12-13">
+<li class="srow live" data-live-league="eng.1" data-live-home="Sunderland" data-live-away="Nottingham Forest" data-live-date="2026-12-13" data-poll-idx="6">
   <div class="team home"><span class="pes">Wearside</span><span class="real">(Sunderland)</span></div>
   <img class="badge" src="assets/emblems/wearside.webp" alt="Wearside badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/notts-red.webp" alt="Notts Reds badge" loading="lazy">
   <div class="team away"><span class="pes">Notts Reds</span><span class="real">(Nottingham Forest)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
 
-<li class="srow live alt" data-live-league="eng.1" data-live-home="Arsenal" data-live-away="AFC Bournemouth" data-live-date="2026-12-13">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Arsenal" data-live-away="AFC Bournemouth" data-live-date="2026-12-13" data-poll-idx="7">
   <div class="team home"><span class="pes">North London</span><span class="real">(Arsenal)</span></div>
   <img class="badge" src="assets/emblems/north-london.webp" alt="North London badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/east-dorsetshire.webp" alt="East Dorsetshire badge" loading="lazy">
   <div class="team away"><span class="pes">East Dorsetshire</span><span class="real">(AFC Bournemouth)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SUN 13 DEC · 14:00</span></div>
 
-<li class="srow live" data-live-league="eng.1" data-live-home="Coventry City" data-live-away="Aston Villa" data-live-date="2026-12-13">
+<li class="srow live" data-live-league="eng.1" data-live-home="Coventry City" data-live-away="Aston Villa" data-live-date="2026-12-13" data-poll-idx="8">
   <div class="team home"><span class="pes">West Midlands Sky</span><span class="real">(Coventry City)</span></div>
   <img class="badge" src="assets/emblems/west-midlands-sky.webp" alt="West Midlands Sky badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/west-midlands-village.webp" alt="West Midlands Village badge" loading="lazy">
   <div class="team away"><span class="pes">West Midlands Village</span><span class="real">(Aston Villa)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SUN 13 DEC · 16:30</span> <span class="feat">Derby Day</span></div>
 
-<li class="srow live alt" data-live-league="eng.1" data-live-home="Crystal Palace" data-live-away="Manchester United" data-live-date="2026-12-13">
+<li class="srow live alt" data-live-league="eng.1" data-live-home="Crystal Palace" data-live-away="Manchester United" data-live-date="2026-12-13" data-poll-idx="9">
   <div class="team home"><span class="pes">South Norwood</span><span class="real">(Crystal Palace)</span></div>
   <img class="badge" src="assets/emblems/south-norwood.webp" alt="South Norwood badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/man-red.webp" alt="Man Red badge" loading="lazy">
   <div class="team away"><span class="pes">Man Red</span><span class="real">(Manchester United)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
   <div class="lstatus"><span class="mstatus">SUN 13 DEC · 19:00</span> <span class="feat">Six-Pointer</span></div>
 
-<li class="srow live" data-live-league="eng.1" data-live-home="Hull City" data-live-away="Tottenham Hotspur" data-live-date="2026-12-14">
+<li class="srow live" data-live-league="eng.1" data-live-home="Hull City" data-live-away="Tottenham Hotspur" data-live-date="2026-12-14" data-poll-idx="10">
   <div class="team home"><span class="pes">Yorkshire Orange</span><span class="real">(Hull City)</span></div>
   <img class="badge" src="assets/emblems/yorkshire-orange.webp" alt="Yorkshire Orange badge" loading="lazy">
-  <div class="pick"><div class="circs"><span class="circ">H</span><span class="circ">D</span><span class="circ">A</span></div></div>
+  <div class="pick"><div class="circs" role="group" aria-label="Your call"><button type="button" class="circ vote" data-vote="h" aria-pressed="false">H</button><button type="button" class="circ vote" data-vote="d" aria-pressed="false">D</button><button type="button" class="circ vote" data-vote="a" aria-pressed="false">A</button></div><div class="crowd" role="img"><span data-crowd="h" aria-hidden="true"></span><span data-crowd="d" aria-hidden="true"></span><span data-crowd="a" aria-hidden="true"></span></div></div>
   <img class="badge" src="assets/emblems/north-east-london.webp" alt="North East London badge" loading="lazy">
   <div class="team away"><span class="pes">North East London</span><span class="real">(Tottenham Hotspur)</span></div>
   <div class="score"><span class="box"></span><span class="dash">&ndash;</span><span class="box"></span></div>
@@ -1100,14 +1129,9 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
     <p class="card-note" style="margin-top:10px;border:1px solid var(--line);border-radius:12px;background:var(--paper)">Our picks are <strong>not in yet</strong> &mdash; they lock at the first kick-off, <strong>Saturday 12 Dec at 15:00</strong>. Until then this sheet is yours to fill in: circle H, D or A for every game and write your scores in the boxes.</p>
     <div class="card poll">
       <h3>THIS WEEK&rsquo;S POLL</h3>
-      <p class="q">Who wins the big one?</p>
-      <p>Man Blue v London FC is the Big Match of Matchweek 15. Have your say before lock-in &mdash; vote on our socials ahead of the first kick-off on Saturday.</p>
-      <div class="poll-links">
-      <a href="https://www.tiktok.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M19.6 6.3a4.8 4.8 0 0 1-3.5-4.6H12.6v13.9a2.9 2.9 0 1 1-2-2.7V9.3a6.4 6.4 0 1 0 5.5 6.3V8.1a8.2 8.2 0 0 0 4.7 1.5V6.2c-.4 0-.8 0-1.2.1z"/></svg>TikTok</a>
-            <a href="https://www.instagram.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1s-3.6 0-4.9-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8zm6.4-10.4a1.4 1.4 0 1 0 0-2.9 1.4 1.4 0 0 0 0 2.9z"/></svg>Instagram</a>
-            <a href="https://www.youtube.com/@PixelPredictionsFC" target="_blank" rel="noopener" aria-label="YouTube"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23 7.2a3 3 0 0 0-2.1-2.1C19 4.5 12 4.5 12 4.5s-7 0-8.9.6A3 3 0 0 0 1 7.2 31 31 0 0 0 .5 12 31 31 0 0 0 1 16.8a3 3 0 0 0 2.1 2.1c1.9.6 8.9.6 8.9.6s7 0 8.9-.6a3 3 0 0 0 2.1-2.1A31 31 0 0 0 23.5 12 31 31 0 0 0 23 7.2zM9.8 15.5v-7l6 3.5-6 3.5z"/></svg>YouTube</a>
-            <a href="https://www.facebook.com/PixelPredictionsFC" target="_blank" rel="noopener" aria-label="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M24 12.07C24 5.4 18.63 0 12 0S0 5.4 0 12.07C0 18.1 4.39 23.09 10.13 24v-8.44H7.08v-3.49h3.04V9.41c0-3.02 1.8-4.7 4.54-4.7 1.31 0 2.68.24 2.68.24v2.97h-1.51c-1.49 0-1.96.93-1.96 1.89v2.26h3.33l-.53 3.49h-2.8V24C19.62 23.1 24 18.1 24 12.07z"/></svg>Facebook</a>
-      </div>
+      <p class="q">This sheet is the poll</p>
+      <p>Man Blue v London FC is the Big Match of Matchweek 15, but every game counts. Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call &mdash; you can change any call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Saturday 12 Dec at 15:00</strong>, they land on this same sheet.</p>
+      <p class="poll-status" data-poll-status>Votes open until lock-in.</p>
     </div>
 
   </section>
@@ -1481,6 +1505,193 @@ footer .fineprint{font-size:11.5px;margin-top:10px}
   }
 
   refresh();
+})();
+</script>
+<script id="poll-script">
+(function () {
+  "use strict";
+  /* On-site poll for the Your Call sheets.
+     Counts live in the free Abacus counting API, one counter per
+     gameweek + fixture + outcome: namespace "pixelpredictions",
+     keys like "md20-f1-h" (gameweek-fixture-outcome).
+     A visitor's own calls are kept in localStorage and can be changed
+     until the sheet locks. Changing a call counts the new outcome via
+     /hit; the old outcome is NOT decremented, because Abacus decrement
+     (/update) needs a per-counter admin key and admin keys must never
+     be shipped in a public page. Percentages are shares of the votes
+     counted on each row. If the API is unreachable, calls are still
+     recorded locally and no percentages are shown. */
+  var API = "https://abacus.jasoncameron.dev";
+  var NS = "pixelpredictions";
+  var LS_KEY = "pp_poll_v1";
+  var OUTCOMES = ["h", "d", "a"];
+  var WORD = { h: "home", d: "draw", a: "away" };
+
+  var votes = {};
+  try {
+    votes = JSON.parse(window.localStorage.getItem(LS_KEY) || "{}") || {};
+  } catch (e) { votes = {}; }
+  var counts = {}; /* counts[sheet][idx] = {h,d,a} or null while unknown */
+  var apiDown = false;
+
+  function saveVotes() {
+    try { window.localStorage.setItem(LS_KEY, JSON.stringify(votes)); } catch (e) {}
+  }
+  function key(sheet, idx, o) { return sheet + "-f" + idx + "-" + o; }
+
+  function apiGet(path) {
+    if (!window.fetch) return Promise.reject(new Error("no fetch"));
+    var ctl = window.AbortController ? new window.AbortController() : null;
+    var timer = ctl ? window.setTimeout(function () { ctl.abort(); }, 6000) : null;
+    return window.fetch(API + path, { cache: "no-store", signal: ctl ? ctl.signal : undefined })
+      .then(function (r) {
+        if (timer) window.clearTimeout(timer);
+        if (!r.ok) throw new Error("HTTP " + r.status);
+        return r.json();
+      })
+      .catch(function (err) {
+        if (timer) window.clearTimeout(timer);
+        throw err;
+      });
+  }
+
+  function fetchCounts(sheet, idx) {
+    return Promise.all(OUTCOMES.map(function (o) {
+      return apiGet("/get/" + NS + "/" + key(sheet, idx, o)).then(function (j) { return j.value; });
+    })).then(function (vals) {
+      if (!counts[sheet]) counts[sheet] = {};
+      counts[sheet][idx] = { h: vals[0], d: vals[1], a: vals[2] };
+      return counts[sheet][idx];
+    }).catch(function () {
+      if (!counts[sheet]) counts[sheet] = {};
+      counts[sheet][idx] = null;
+      apiDown = true;
+      return null;
+    });
+  }
+
+  function hit(sheet, idx, o) {
+    return apiGet("/hit/" + NS + "/" + key(sheet, idx, o))
+      .then(function (j) { return j.value; })
+      .catch(function () { apiDown = true; return null; });
+  }
+
+  function pcts(c) {
+    var t = c.h + c.d + c.a;
+    if (t <= 0) return null;
+    var raw = { h: c.h * 100 / t, d: c.d * 100 / t, a: c.a * 100 / t };
+    var out = { h: Math.floor(raw.h), d: Math.floor(raw.d), a: Math.floor(raw.a) };
+    var rem = 100 - out.h - out.d - out.a;
+    var order = OUTCOMES.slice().sort(function (x, y) { return (raw[y] - out[y]) - (raw[x] - out[x]); });
+    for (var i = 0; i < rem; i++) out[order[i % 3]]++;
+    return out;
+  }
+
+  function paintRow(sheetEl, sheet, idx) {
+    var row = sheetEl.querySelector('.srow[data-poll-idx="' + idx + '"]');
+    if (!row) return;
+    var mine = votes[sheet] && votes[sheet][idx];
+    var locked = isLocked(sheetEl);
+    row.querySelectorAll("button.vote").forEach(function (btn) {
+      var on = mine === btn.getAttribute("data-vote");
+      btn.setAttribute("aria-pressed", on ? "true" : "false");
+      btn.classList.toggle("on", !!on);
+      if (locked) btn.setAttribute("disabled", "");
+    });
+    var crowd = row.querySelector(".crowd");
+    if (!crowd) return;
+    var c = counts[sheet] && counts[sheet][idx];
+    var p = mine && c ? pcts(c) : null;
+    OUTCOMES.forEach(function (o) {
+      var span = crowd.querySelector('[data-crowd="' + o + '"]');
+      if (span) span.textContent = p ? p[o] + "%" : "";
+    });
+    if (p) {
+      crowd.setAttribute("aria-label",
+        "Crowd so far: home " + p.h + " percent, draw " + p.d + " percent, away " + p.a + " percent");
+    } else {
+      crowd.removeAttribute("aria-label");
+    }
+  }
+
+  function paintStatus(section, sheetEl, sheet) {
+    var el = section.querySelector("[data-poll-status]");
+    if (!el) return;
+    var total = sheetEl.querySelectorAll(".srow[data-poll-idx]").length;
+    var mine = votes[sheet] ? Object.keys(votes[sheet]).length : 0;
+    if (isLocked(sheetEl)) {
+      el.textContent = "Voting closed \u2014 our picks are on the sheet.";
+      return;
+    }
+    var msg = mine > 0
+      ? "Your calls: " + mine + " of " + total + " in. Votes open until lock-in."
+      : "Votes open until lock-in.";
+    if (apiDown) {
+      msg += " Crowd split unavailable right now \u2014 your calls are saved on this device.";
+    }
+    el.textContent = msg;
+  }
+
+  function isLocked(sheetEl) {
+    var t = Date.parse(sheetEl.getAttribute("data-poll-lock") || "");
+    return !isNaN(t) && Date.now() > t;
+  }
+
+  function castVote(section, sheetEl, sheet, idx, outcome) {
+    if (isLocked(sheetEl)) return;
+    var mine = votes[sheet] && votes[sheet][idx];
+    if (mine === outcome) return;
+    if (!votes[sheet]) votes[sheet] = {};
+    votes[sheet][idx] = outcome;
+    saveVotes();
+    paintRow(sheetEl, sheet, idx);
+    paintStatus(section, sheetEl, sheet);
+    hit(sheet, idx, outcome).then(function () {
+      return fetchCounts(sheet, idx);
+    }).then(function () {
+      paintRow(sheetEl, sheet, idx);
+      paintStatus(section, sheetEl, sheet);
+    });
+  }
+
+  document.querySelectorAll("[data-poll-sheet]").forEach(function (sheetEl) {
+    var sheet = sheetEl.getAttribute("data-poll-sheet");
+    var section = sheetEl.closest("section") || document;
+    counts[sheet] = {};
+    var rows = sheetEl.querySelectorAll(".srow[data-poll-idx]");
+    rows.forEach(function (row) {
+      var idx = row.getAttribute("data-poll-idx");
+      var group = row.querySelector(".circs");
+      var home = row.getAttribute("data-live-home");
+      var away = row.getAttribute("data-live-away");
+      if (group && home && away) {
+        group.setAttribute("aria-label", "Your call: " + home + " v " + away);
+      }
+      row.querySelectorAll("button.vote").forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          castVote(section, sheetEl, sheet, idx, btn.getAttribute("data-vote"));
+        });
+      });
+      paintRow(sheetEl, sheet, idx);
+    });
+    paintStatus(section, sheetEl, sheet);
+
+    /* Returning visitors: restore the crowd split on the fixtures they
+       have already called, spaced out to respect the API rate limit
+       (30 requests per 10s per IP; each fixture costs 3). */
+    var mine = votes[sheet] ? Object.keys(votes[sheet]) : [];
+    mine.sort(function (a, b) { return Number(a) - Number(b); });
+    var chain = Promise.resolve();
+    mine.forEach(function (idx) {
+      chain = chain.then(function () {
+        return fetchCounts(sheet, idx).then(function () {
+          paintRow(sheetEl, sheet, idx);
+          paintStatus(section, sheetEl, sheet);
+          return new Promise(function (res) { window.setTimeout(res, 1200); });
+        });
+      });
+    });
+  });
 })();
 </script>
 </body>
