@@ -775,7 +775,7 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
     <div class="card poll">
       <h3>THIS WEEK&rsquo;S POLL</h3>
       <p class="q">This sheet is the poll</p>
-      <p>Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call &mdash; you can change any call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Tuesday 8 Dec at 19:45</strong>, they land on this same sheet.</p>
+      <p>Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call. Your first tap on each game is the vote that counts, so make it a good one &mdash; you can still change your own call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Tuesday 8 Dec at 19:45</strong>, they land on this same sheet.</p>
       <p class="poll-status" data-poll-status>Votes open until lock-in.</p>
     </div>
 
@@ -1130,7 +1130,7 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
     <div class="card poll">
       <h3>THIS WEEK&rsquo;S POLL</h3>
       <p class="q">This sheet is the poll</p>
-      <p>Man Blue v London FC is the Big Match of Matchweek 15, but every game counts. Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call &mdash; you can change any call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Saturday 12 Dec at 15:00</strong>, they land on this same sheet.</p>
+      <p>Man Blue v London FC is the Big Match of Matchweek 15, but every game counts. Tap <strong>H</strong>, <strong>D</strong> or <strong>A</strong> on every game above to make your call. Your first tap on each game is the vote that counts, so make it a good one &mdash; you can still change your own call right up to lock-in. The crowd&rsquo;s split appears on each row as the votes build. When our picks lock at the first kick-off, <strong>Saturday 12 Dec at 15:00</strong>, they land on this same sheet.</p>
       <p class="poll-status" data-poll-status>Votes open until lock-in.</p>
     </div>
 
@@ -1515,12 +1515,14 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
      gameweek + fixture + outcome: namespace "pixelpredictions",
      keys like "md20-f1-h" (gameweek-fixture-outcome).
      A visitor's own calls are kept in localStorage and can be changed
-     until the sheet locks. Changing a call counts the new outcome via
-     /hit; the old outcome is NOT decremented, because Abacus decrement
-     (/update) needs a per-counter admin key and admin keys must never
-     be shipped in a public page. Percentages are shares of the votes
-     counted on each row. If the API is unreachable, calls are still
-     recorded locally and no percentages are shown. */
+     until the sheet locks. Only a visitor's FIRST call on a fixture is
+     sent to the counters: Abacus has no public decrement (/update needs
+     a per-counter admin key, and admin keys must never be shipped in a
+     public page), so counting changes would let repeat presses stack
+     votes. Later changes update the visitor's own sheet only.
+     Percentages are shares of the first-call votes counted on each row.
+     If the API is unreachable, calls are still recorded locally and no
+     percentages are shown. */
   var API = "https://abacus.jasoncameron.dev";
   var NS = "pixelpredictions";
   var LS_KEY = "pp_poll_v1";
@@ -1531,11 +1533,18 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
   try {
     votes = JSON.parse(window.localStorage.getItem(LS_KEY) || "{}") || {};
   } catch (e) { votes = {}; }
+  var counted = {};
+  try {
+    counted = JSON.parse(window.localStorage.getItem("pp_poll_counted_v1") || "{}") || {};
+  } catch (e) { counted = {}; }
   var counts = {}; /* counts[sheet][idx] = {h,d,a} or null while unknown */
   var apiDown = false;
 
   function saveVotes() {
     try { window.localStorage.setItem(LS_KEY, JSON.stringify(votes)); } catch (e) {}
+  }
+  function saveCounted() {
+    try { window.localStorage.setItem("pp_poll_counted_v1", JSON.stringify(counted)); } catch (e) {}
   }
   function key(sheet, idx, o) { return sheet + "-f" + idx + "-" + o; }
 
@@ -1646,6 +1655,10 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
     saveVotes();
     paintRow(sheetEl, sheet, idx);
     paintStatus(section, sheetEl, sheet);
+    if (counted[sheet] && counted[sheet][idx]) return;
+    if (!counted[sheet]) counted[sheet] = {};
+    counted[sheet][idx] = true;
+    saveCounted();
     hit(sheet, idx, outcome).then(function () {
       return fetchCounts(sheet, idx);
     }).then(function () {
