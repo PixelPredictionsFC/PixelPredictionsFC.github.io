@@ -1357,6 +1357,8 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
      published: the overlay is an enhancement, never a dependency. */
   var rows = document.querySelectorAll('.srow[data-live-league]');
   if (!rows.length || !window.fetch) return;
+  var stripEl = document.querySelector('.md-strip');
+  var updatedEl = document.querySelector('.md-updated');
   var API = 'https://site.api.espn.com/apis/site/v2/sports/soccer/';
   var MAX_POLLS = 480; /* hard stop: about 8 hours of 60-second polling */
   var polls = 0;
@@ -1434,8 +1436,10 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
     var keys = Object.keys(need);
     var pending = keys.length;
     var anyInPlay = false, anyDue = false, anySuccess = false;
+    var inPlayCount = 0, nextKo = 0;
     function done(){
       if (--pending > 0) return;
+      if (anySuccess) updateStrip(inPlayCount, nextKo);
       var w = anyInPlay || anyDue || (!anySuccess && wantMore);
       wantMore = w;
       if (w && polls < MAX_POLLS) {
@@ -1469,7 +1473,11 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
               awayScore: away.score,
               detail: st.shortDetail || ''
             };
-            if (info.state === 'in') anyInPlay = true;
+            if (info.state === 'in') { anyInPlay = true; inPlayCount++; }
+            if (info.state === 'pre') {
+              var kt = Date.parse(ev.date);
+              if (!isNaN(kt) && kt > Date.now() && (nextKo === 0 || kt < nextKo)) nextKo = kt;
+            }
             if (!st.completed) {
               var ko = Date.parse(ev.date);
               if ((!isNaN(ko) && ko <= Date.now() + 5 * 60000) || row.getAttribute('data-live-date') === todayStr()) anyDue = true;
@@ -1484,6 +1492,37 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
         })
         .catch(function(){ done(); });
     });
+  }
+
+  function fmtKo(t){
+    var d = new Date(t);
+    var days = ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    var months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec'];
+    function p(n){ return (n < 10 ? '0' : '') + n; }
+    return days[d.getDay()] + ' ' + d.getDate() + ' ' + months[d.getMonth()] + ' &middot; ' + p(d.getHours()) + ':' + p(d.getMinutes());
+  }
+
+  /* The Matchday strip and its Updated stamp are summary furniture, so the
+     overlay keeps them honest from the same ESPN data as the rows: how many
+     fixtures are in play right now, and when the next one kicks off. If no
+     fetch has succeeded yet, the published strip stays exactly as published. */
+  function updateStrip(count, nextKo){
+    try {
+      if (updatedEl) {
+        var now = new Date();
+        function p2(n){ return (n < 10 ? '0' : '') + n; }
+        updatedEl.textContent = 'Updated ' + p2(now.getHours()) + ':' + p2(now.getMinutes());
+      }
+      if (!stripEl) return;
+      var html = '<span class="md-dot" aria-hidden="true"></span>';
+      if (count > 0) {
+        html += '<strong>' + count + ' fixture' + (count === 1 ? '' : 's') + ' in play</strong> right now';
+      } else {
+        html += '<strong>No fixtures in play</strong> right now';
+      }
+      if (nextKo) html += ' &middot; Next kick-off: <strong>' + fmtKo(nextKo) + '</strong>';
+      stripEl.innerHTML = html;
+    } catch (e) { /* the published strip stays as published */ }
   }
 
   refresh();
