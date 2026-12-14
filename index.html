@@ -551,6 +551,34 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
   [data-poll-sheet] .srow.live>:nth-child(7){grid-column:1/-1;grid-row:3}
 }
 </style>
+<style id="bts-style">
+/* ---------- beat the sheet (visitor score cards on graded sheets) ---------- */
+.bts{margin-top:10px;padding:18px}
+.arch-entry .bts{margin:0 14px 14px}
+.bts h3{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(16px,4vw,19px);color:var(--frame);letter-spacing:.5px}
+.bts-verdict{font-size:17px;font-weight:800;color:var(--ink);margin-top:7px}
+.bts-verdict.win{color:#12703a}
+.bts-scores{display:flex;gap:10px;margin-top:12px}
+.bts-side{
+  flex:1;min-width:0;background:var(--rowalt);border:1px solid var(--line);
+  border-radius:12px;padding:10px 6px 9px;text-align:center;
+}
+.bts-num{font-family:"Silkscreen",monospace;font-weight:700;font-size:clamp(19px,5vw,26px);color:var(--frame);line-height:1.1}
+.bts-lab{font-size:12px;color:var(--muted);font-weight:600;margin-top:2px}
+.bts-note{font-size:14px;color:var(--muted);margin-top:10px}
+.bts-note strong{color:var(--ink)}
+.bts-season{
+  background:var(--paper);border:1px solid var(--line);border-radius:12px;
+  padding:14px 16px;margin-top:10px;display:flex;gap:8px 14px;align-items:baseline;flex-wrap:wrap;
+}
+.bts-season-title{font-family:"Silkscreen",monospace;font-weight:700;font-size:13px;letter-spacing:.5px;color:var(--frame)}
+.bts-season-line{font-size:14px;color:var(--muted)}
+.bts-season-line strong{color:var(--ink)}
+@media (max-width:640px){
+  .bts-scores{gap:6px}
+  .bts-lab{font-size:11px}
+}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -1799,6 +1827,233 @@ button.circ.vote.on[disabled]:hover{border-color:var(--green);color:var(--green)
       });
     });
   });
+})();
+</script>
+<script id="bts-script">
+(function () {
+  "use strict";
+  /* Beat the Sheet: turns a visitor's own poll calls into a score
+     against the Sheet once a gameweek is graded.
+     The calls themselves are the ones the poll script already keeps in
+     localStorage under "pp_poll_v1" ({slug: {fixtureIdx: "h"|"d"|"a"}}),
+     keyed by gameweek slug and 1-based fixture position in sheet order.
+     They survive the sheet flipping to its filled version at lock and
+     rolling into the archive because this script finds each graded
+     sheet by its slug (from data-poll-sheet while the sheet is live,
+     otherwise from the sheet bar / archive bar) and reads the results
+     baked into its rows. This script only reads the poll's store; it
+     never writes it.
+     The head-to-head is outcomes only, like-for-like with the Sheet's
+     own calls: 1 point per correct home/draw/away call. The Sheet's
+     official points for the week (which add 3-point exact scores) are
+     shown alongside, never mixed into the head-to-head.
+     Per-gameweek results are cached in localStorage under "pp_bts_v1"
+     so the season tally survives a gameweek rotating off the page.
+     No network calls. */
+  var VOTES_KEY = "pp_poll_v1";
+  var STORE_KEY = "pp_bts_v1";
+
+  function load(key) {
+    try { return JSON.parse(window.localStorage.getItem(key) || "{}") || {}; }
+    catch (e) { return {}; }
+  }
+  var votes = load(VOTES_KEY);
+  var store = load(STORE_KEY);
+
+  function outcomeOf(h, a) { return h > a ? "h" : (h < a ? "a" : "d"); }
+  function parseScore(text) {
+    var m = /(\d+)\s*[-\u2013]\s*(\d+)/.exec(text || "");
+    return m ? { h: Number(m[1]), a: Number(m[2]) } : null;
+  }
+  function parsePair(text) {
+    var m = /(\d+)\s+(\d+)/.exec(text || "");
+    return m ? { h: Number(m[1]), a: Number(m[2]) } : null;
+  }
+  function slugFromBar(text, league) {
+    var m = /(MATCHDAY|MATCHWEEK)\s+(\d+)/i.exec(text || "");
+    if (!m) return null;
+    var prefix = m[1].toUpperCase() === "MATCHDAY" ? "md" : "mw";
+    if (league === "champ" && prefix !== "md") return null;
+    if (league === "prem" && prefix !== "mw") return null;
+    return prefix + m[2];
+  }
+  function leagueOf(el) {
+    var s = el.closest ? el.closest("section") : null;
+    return s ? s.getAttribute("data-league") : null;
+  }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+
+  /* games: [{actual, sheetPick, sheetScore}] in sheet order.
+     sheetPtsKnown overrides the computed Sheet points when the page
+     already prints them (archive bars). */
+  function scoreSheet(slug, games, sheetPtsKnown) {
+    var picks = votes[slug] || {};
+    var you = 0, sheetOut = 0, sheetPts = 0, called = 0;
+    games.forEach(function (g, i) {
+      var actual = outcomeOf(g.actual.h, g.actual.a);
+      if (g.sheetPick === actual) sheetOut++;
+      if (g.sheetScore) {
+        if (g.sheetScore.h === g.actual.h && g.sheetScore.a === g.actual.a) sheetPts += 3;
+        else if (g.sheetPick === actual) sheetPts += 1;
+      }
+      var mine = picks[String(i + 1)];
+      if (mine) {
+        called++;
+        if (mine === actual) you++;
+      }
+    });
+    return {
+      you: you, sheetOut: sheetOut,
+      sheetPts: sheetPtsKnown != null ? sheetPtsKnown : sheetPts,
+      called: called, total: games.length
+    };
+  }
+
+  function buildCard(slug, res) {
+    var card = el("div", "card bts");
+    card.setAttribute("data-bts-for", slug);
+    card.appendChild(el("h3", null, "BEAT THE SHEET"));
+    if (!res || res.called === 0) {
+      card.appendChild(el("p", "bts-verdict", "You didn\u2019t play this sheet"));
+      card.appendChild(el("p", "bts-note",
+        "Make your calls on this week\u2019s Your Call sheet before it locks, and your score against the Sheet lands here once the results are in."));
+      return card;
+    }
+    var verdict, win = false;
+    if (res.you > res.sheetOut) { verdict = "You beat the Sheet " + res.you + "\u2013" + res.sheetOut; win = true; }
+    else if (res.you < res.sheetOut) { verdict = "The Sheet wins " + res.sheetOut + "\u2013" + res.you; }
+    else { verdict = "Dead heat \u2014 " + res.you + "\u2013" + res.sheetOut; }
+    card.appendChild(el("p", "bts-verdict" + (win ? " win" : ""), verdict));
+    var scores = el("div", "bts-scores");
+    [
+      [String(res.you), "Your outcomes"],
+      [String(res.sheetOut), "The Sheet\u2019s outcomes"],
+      [String(res.sheetPts), "The Sheet\u2019s points"]
+    ].forEach(function (pair) {
+      var side = el("div", "bts-side");
+      side.appendChild(el("div", "bts-num", pair[0]));
+      side.appendChild(el("div", "bts-lab", pair[1]));
+      scores.appendChild(side);
+    });
+    card.appendChild(scores);
+    var note = "Head-to-head is outcomes only: 1 point for each home, draw or away call. " +
+      "The Sheet\u2019s points include its exact scores.";
+    if (res.called < res.total) {
+      note += " You called " + res.called + " of " + res.total + " games on this sheet.";
+    }
+    card.appendChild(el("p", "bts-note", note));
+    return card;
+  }
+
+  var graded = {}; /* slug -> scoreSheet result, for the season tally */
+
+  /* Filled sheets in the "latest" sections (including a sheet that is
+     still carrying its poll attributes). A sheet counts as graded only
+     when every row is marked final with a baked full-time score. */
+  document.querySelectorAll("section.latest .sheet").forEach(function (sheetEl) {
+    var slug = sheetEl.getAttribute("data-poll-sheet");
+    if (!slug) {
+      var bar = sheetEl.querySelector(".sheet-bar");
+      slug = bar ? slugFromBar(bar.textContent, leagueOf(sheetEl)) : null;
+    }
+    if (!slug) return;
+    var rows = sheetEl.querySelectorAll(".srow");
+    if (!rows.length) return;
+    var games = [], allFinal = true;
+    rows.forEach(function (row) {
+      var st = row.querySelector(".mstatus.ft");
+      var actual = st ? parseScore(st.textContent) : null;
+      if (!row.hasAttribute("data-live-final") || !actual) { allFinal = false; return; }
+      var pick = null;
+      var on = row.querySelector(".circ.on");
+      if (on) {
+        var m = /Picked:\s*([HDA])/.exec(on.getAttribute("aria-label") || "");
+        if (m) {
+          pick = m[1].toLowerCase();
+        } else {
+          var circs = row.querySelectorAll(".circ");
+          for (var i = 0; i < circs.length; i++) {
+            if (circs[i] === on) pick = ["h", "d", "a"][i];
+          }
+        }
+      }
+      var scoreEl = row.querySelector(".score");
+      var sheetScore = scoreEl
+        ? parsePair((scoreEl.getAttribute("aria-label") || "").replace("Predicted score", ""))
+        : null;
+      games.push({ actual: actual, sheetPick: pick, sheetScore: sheetScore });
+    });
+    if (!allFinal || games.length !== rows.length) return;
+    var res = scoreSheet(slug, games, null);
+    graded[slug] = res;
+    sheetEl.parentNode.insertBefore(buildCard(slug, res), sheetEl.nextSibling);
+  });
+
+  /* Archived gameweeks: every row is a final result, and the bar
+     already prints the Sheet's points for the week. */
+  document.querySelectorAll("section.archive .arch-entry").forEach(function (entry) {
+    var bar = entry.querySelector(".arch-bar");
+    if (!bar) return;
+    var slug = slugFromBar(bar.textContent, leagueOf(entry));
+    if (!slug) return;
+    var ptsM = /(\d+)\s*PTS/i.exec(bar.textContent);
+    var knownPts = ptsM ? Number(ptsM[1]) : null;
+    var rows = entry.querySelectorAll(".rrow");
+    if (!rows.length) return;
+    var games = [], ok = true;
+    rows.forEach(function (row) {
+      var aEl = row.querySelector(".rscore .actual");
+      var pEl = row.querySelector(".rscore .pred");
+      var actual = aEl ? parseScore(aEl.textContent) : null;
+      var pred = pEl ? parseScore(pEl.textContent) : null;
+      if (!actual || !pred) { ok = false; return; }
+      games.push({ actual: actual, sheetPick: outcomeOf(pred.h, pred.a), sheetScore: pred });
+    });
+    if (!ok || games.length !== rows.length) return;
+    var res = scoreSheet(slug, games, knownPts);
+    graded[slug] = res;
+    entry.appendChild(buildCard(slug, res));
+  });
+
+  /* Season tally: merge this page's graded sheets into the cache
+     (the page is authoritative for the sheets it carries), then show
+     the running total alongside the season record. */
+  Object.keys(graded).forEach(function (slug) {
+    var r = graded[slug];
+    if (r.called > 0) store[slug] = { you: r.you, sheet: r.sheetOut, pts: r.sheetPts };
+  });
+  try { window.localStorage.setItem(STORE_KEY, JSON.stringify(store)); } catch (e) {}
+  var playedSlugs = Object.keys(store);
+  if (playedSlugs.length) {
+    var youT = 0, sheetT = 0;
+    playedSlugs.forEach(function (s) {
+      youT += store[s].you || 0;
+      sheetT += store[s].sheet || 0;
+    });
+    var rec = document.querySelector(".record.season-record");
+    if (rec && rec.parentNode) {
+      var strip = el("div", "bts-season");
+      strip.setAttribute("data-bts-season", "");
+      strip.appendChild(el("span", "bts-season-title", "BEAT THE SHEET \u00b7 YOUR SEASON"));
+      var line = el("span", "bts-season-line");
+      line.appendChild(document.createTextNode("You: "));
+      line.appendChild(el("strong", null, youT + (youT === 1 ? " outcome" : " outcomes")));
+      line.appendChild(document.createTextNode(
+        " across " + playedSlugs.length + (playedSlugs.length === 1 ? " sheet" : " sheets") +
+        " \u00b7 The Sheet: "));
+      line.appendChild(el("strong", null, String(sheetT)));
+      line.appendChild(document.createTextNode(
+        " over the same sheets \u00b7 " +
+        (youT > sheetT ? "You\u2019re ahead." : (youT < sheetT ? "The Sheet is ahead." : "All square."))));
+      strip.appendChild(line);
+      rec.parentNode.insertBefore(strip, rec.nextSibling);
+    }
+  }
 })();
 </script>
 </body>
